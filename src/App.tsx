@@ -62,18 +62,17 @@ function App() {
       <section className="hero" id="hero">
         <div className="hero__badge">
           <span className="hero__badge-dot" />
-          오픈소스 · AWS + Modal 서버리스 GPU
+          캡스톤디자인프로젝트1 · 9팀
         </div>
 
         <h1 className="hero__title">
-          대학 교육에{' '}
-          <span className="text-gradient">AI 튜터</span>를<br />
-          심다.
+          공지 찾느라 헤매지 말고<br />
+          <span className="text-gradient">네잎</span>에게 물어보세요.
         </h1>
 
         <p className="hero__subtitle">
-          오픈소스 LLM 파인튜닝과 RAG 기술로 만든<br />
-          24시간 맞춤형 학습·교수 지원 플랫폼
+          컴퓨터학부 공지와 강의계획서를 읽고 답해 주는 챗봇입니다.<br />
+          교수님은 학생들이 어떤 질문을 많이 했는지 확인할 수 있어요.
         </p>
 
         <div className="hero__actions">
@@ -99,7 +98,7 @@ function App() {
               <span className="hero__terminal-dot hero__terminal-dot--red" />
               <span className="hero__terminal-dot hero__terminal-dot--yellow" />
               <span className="hero__terminal-dot hero__terminal-dot--green" />
-              <span className="hero__terminal-title">four-leaf-AI — zsh</span>
+              <span className="hero__terminal-title">zsh</span>
             </div>
             <div className="hero__terminal-body">
               <span className="line">
@@ -112,8 +111,8 @@ function App() {
               <span className="line">&nbsp;</span>
               <span className="line">
                 <span className="success">✓ </span>
-                <span className="highlight">하이브리드 검색 완료</span>
-                <span className="output"> — 기준 학기 공지 5건에서 근거 확인</span>
+                <span className="highlight">검색 완료</span>
+                <span className="output"> (공지 5건 참고)</span>
               </span>
               <span className="line">&nbsp;</span>
               <span className="line">
@@ -151,8 +150,8 @@ function App() {
             교수에게는 <span className="text-gradient">AI 어드바이저</span>.
           </h2>
           <p className="section__description">
-            단순 챗봇을 넘어 학습자와 교수자 모두를 지원하는
-            양방향 워크플로우를 제공합니다.
+            학생은 수강신청 일정이나 졸업요건을 묻고,
+            교수는 학생들이 남긴 질문을 모아서 봅니다.
           </p>
         </div>
 
@@ -160,15 +159,15 @@ function App() {
           <div className="features-grid reveal" ref={addRevealRef}>
             {/* Track 1 */}
             <div className="feature-card">
-              <h3 className="feature-card__title">AI 튜터 — 학생용</h3>
+              <h3 className="feature-card__title">AI 튜터 (학생용)</h3>
               <p className="feature-card__desc">
-                대학 공식 문서 기반 RAG로 환각을 줄이고, 출처를 함께 제시하는 24시간 맞춤형 답변을 제공합니다.
+                학과 공지와 강의계획서에서 근거를 찾아 답하고, 어떤 공지를 참고했는지 같이 보여 줍니다.
               </p>
               <ul className="feature-card__list">
-                <li>학사 공지·강의계획서 기반 질의응답, 답변마다 출처 공지 제시</li>
-                <li>질문의 학기·학번·졸업 시기를 해석해 해당 학기 자료로 답변</li>
-                <li>학기·분반이 애매하면 선택지 버튼으로 되묻고 대화 이어가기</li>
-                <li>Llama 3.1 8B + RAFT 방식으로 학습한 LoRA 어댑터</li>
+                <li>수강신청, 졸업요건, 장학금 같은 학사 질문</li>
+                <li>"27년 2월 졸업예정자", "2023학번"처럼 물어도 맞는 학기 공지를 찾음</li>
+                <li>학기나 분반이 애매하면 버튼으로 다시 물어봄</li>
+                <li>Llama 3.1 8B를 공지 데이터로 LoRA 학습(RAFT)</li>
               </ul>
               <Link to="/chat" className="btn btn--secondary" style={{ marginTop: '1.25rem', display: 'inline-block' }}>
                 AI 튜터 체험하기 →
@@ -177,15 +176,15 @@ function App() {
 
             {/* Track 2 */}
             <div className="feature-card">
-              <h3 className="feature-card__title">AI 어드바이저 — 교수용</h3>
+              <h3 className="feature-card__title">AI 어드바이저 (교수용)</h3>
               <p className="feature-card__desc">
-                AI 튜터에 들어온 학생 질문 기록(최근 4개월)을 Claude가 분석해 교수자의 질문에 답합니다.
+                튜터에 쌓인 최근 4개월 학생 질문을 Claude가 읽고, 교수님 질문에 답합니다.
               </p>
               <ul className="feature-card__list">
-                <li>과목별로 많이 나온 질문을 주제별로 묶어 건수와 함께 제시</li>
-                <li>학생들이 어려워하는 부분 분석</li>
-                <li>종합 리포트 작성</li>
-                <li>학생 질문을 바탕으로 퀴즈·시험문제 생성</li>
+                <li>과목별로 어떤 질문이 몇 건 나왔는지</li>
+                <li>학생들이 특히 헷갈려하는 부분</li>
+                <li>한 학기 질문을 정리한 리포트</li>
+                <li>학생 질문을 바탕으로 만든 퀴즈·시험문제</li>
               </ul>
               <Link to="/advisor" className="btn btn--secondary" style={{ marginTop: '1.25rem', display: 'inline-block' }}>
                 어드바이저 리포트 보기 →
@@ -202,12 +201,12 @@ function App() {
         <div className="container text-center reveal" ref={addRevealRef}>
           <p className="section__eyebrow">End-to-End AI Pipeline</p>
           <h2 className="section__title">
-            데이터 생성부터 서빙까지,<br />
-            <span className="text-gradient">완전한 파이프라인</span>.
+            데이터 수집부터<br />
+            <span className="text-gradient">서빙까지</span> 직접 만들었습니다.
           </h2>
           <p className="section__description section__description--centered">
-            단순 API 호출이 아닌 — 합성 데이터 생성, 오픈소스 LLM 파인튜닝,
-            RAG 서빙까지 모든 과정을 직접 구축했습니다.
+            공지를 모으고, 학습 데이터를 만들고, 모델을 학습시켜 서버에 올리는 과정을
+            팀에서 하나씩 구현했습니다.
           </p>
         </div>
 
@@ -218,9 +217,9 @@ function App() {
               <h3 className="pipeline__stage-title">Data Crawling</h3>
               <p className="pipeline__stage-tech">BeautifulSoup + Tesseract OCR</p>
               <p className="pipeline__stage-desc">
-                대학 공지사항, 학사 규정 등의 웹 페이지와
-                이미지/PDF 파일 등 원천 텍스트 데이터를
-                크롤링하여 RAG 지식베이스를 구축합니다.
+                학부 공지사항과 강의계획서를 크롤링했습니다.
+                이미지로 올라온 공지는 OCR로 글자를 뽑았고,
+                OCR이 깨진 졸업요건 공지는 직접 옮겨 적었습니다.
               </p>
             </div>
 
@@ -229,9 +228,9 @@ function App() {
               <h3 className="pipeline__stage-title">Data Generation</h3>
               <p className="pipeline__stage-tech">Claude API 생성 · 자동 검수</p>
               <p className="pipeline__stage-desc">
-                크롤링된 원천 텍스트로부터
-                Claude가 Instruction Q&A 데이터셋을 생성하고
-                별도 모델이 검수해 JSONL로 저장합니다.
+                모은 공지를 보고 Claude가 학생이 물을 법한
+                질문과 답을 만들고, 다른 모델이 한 번 더
+                검수했습니다.
               </p>
             </div>
 
@@ -240,9 +239,9 @@ function App() {
               <h3 className="pipeline__stage-title">Fine-Tuning</h3>
               <p className="pipeline__stage-tech">Llama 3.1 8B + RAFT LoRA</p>
               <p className="pipeline__stage-desc">
-                검색된 정답 공지와 방해 공지를 함께 넣어 학습하는
-                RAFT 방식으로 LoRA(rank 16)를 학습하고,
-                Base+RAG와 비교 평가합니다.
+                질문에 정답 공지와 관계없는 공지를 섞어 넣고
+                학습시켰습니다(RAFT, LoRA rank 16).
+                결과는 Base+RAG와 비교해 평가했습니다.
               </p>
             </div>
 
@@ -251,9 +250,9 @@ function App() {
               <h3 className="pipeline__stage-title">RAG Serving</h3>
               <p className="pipeline__stage-tech">FastAPI + ChromaDB + vLLM</p>
               <p className="pipeline__stage-desc">
-                BGE-M3 벡터 검색과 BM25 키워드 검색을 합쳐
-                기준 학기 공지를 찾고, Modal GPU의 vLLM이
-                Llama 3.1 8B + LoRA로 답변과 출처를 생성합니다.
+                벡터 검색(BGE-M3)과 키워드 검색(BM25) 결과를
+                합친 뒤 질문한 학기의 공지만 남깁니다.
+                답변 생성은 Modal GPU의 vLLM에서 돌아갑니다.
               </p>
             </div>
 
@@ -262,9 +261,8 @@ function App() {
               <h3 className="pipeline__stage-title">Live Demo</h3>
               <p className="pipeline__stage-tech">React + Spring Boot</p>
               <p className="pipeline__stage-desc">
-                서빙 중인 AI 튜터를 홈페이지에 직접 연동하여,
-                사용자가 언제든 실시간으로 질문하고
-                AI 튜터를 체험해볼 수 있도록 구현했습니다.
+                이 홈페이지에서 튜터와 어드바이저를
+                바로 써 볼 수 있습니다.
               </p>
             </div>
           </div>
@@ -278,19 +276,19 @@ function App() {
         <div className="container reveal" ref={addRevealRef}>
           <p className="section__eyebrow">System Architecture</p>
           <h2 className="section__title">
-            <span className="text-gradient">AWS</span> 위에 구축된<br />
-            프로덕션 아키텍처.
+            서비스는 <span className="text-gradient">AWS EC2</span>에,<br />
+            모델은 Modal에 올렸습니다.
           </h2>
           <p className="section__description">
-            4개 독립 레포지토리, GitHub Actions CI/CD,
-            AWS ECR 기반 자동 배포와 Modal 서버리스 GPU 추론.
+            저장소는 AI, 백엔드, 프런트엔드, 인프라 4개로 나눴습니다.
+            main에 머지하면 GitHub Actions가 이미지를 빌드해 EC2에 배포합니다.
           </p>
         </div>
 
         <div className="container">
           <pre className="arch-diagram reveal" ref={addRevealRef}>
             {`  ┌─────────────────────────────────────────────────┐
-  │  `}<span className="accent">AWS EC2</span>{` (Ubuntu) — Docker Compose               │
+  │  `}<span className="accent">AWS EC2</span>{` (Ubuntu) · Docker Compose               │
   │                                                   │
   │  ┌───────────────────────────────────────────┐    │
   │  │  `}<span className="blue">Nginx 1.27</span>{`  (리버스 프록시, HTTPS)         │    │
@@ -365,11 +363,11 @@ function App() {
         <div className="container text-center reveal" ref={addRevealRef}>
           <p className="section__eyebrow">Getting Started</p>
           <h2 className="section__title">
-            5분이면 충분합니다.
+            로컬에서 실행하기
           </h2>
           <p className="section__description section__description--centered">
-            Docker 하나로 전체 스택을 실행하거나,
-            각 서비스를 개별적으로 실행할 수 있습니다.
+            Docker Compose로 전체 서비스를 한 번에 띄울 수 있습니다.
+            서비스별로 따로 실행하는 방법은 각 저장소 README에 있습니다.
           </p>
         </div>
 
@@ -442,12 +440,12 @@ function App() {
       <section className="cta reveal" ref={addRevealRef}>
         <div className="container">
           <h2 className="cta__title">
-            함께 만들어갈<br />
-            <span className="text-gradient">대학 교육의 미래</span>.
+            코드는 GitHub에<br />
+            <span className="text-gradient">모두 공개</span>되어 있습니다.
           </h2>
           <p className="cta__desc">
-            Four-Leaf는 오픈소스입니다.<br />
-            기여하고, 포크하고, 여러분의 대학에 배포하세요.
+            경북대학교 컴퓨터학부 캡스톤디자인프로젝트1 9팀이 만들었습니다.<br />
+            질문이나 버그 제보는 GitHub 이슈로 남겨 주세요.
           </p>
           <div className="cta__actions">
             <a
@@ -456,7 +454,7 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub에서 기여하기
+              GitHub 보기
             </a>
             <a href="#hero" className="btn btn--secondary">
               위로 돌아가기 ↑
