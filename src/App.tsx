@@ -62,7 +62,7 @@ function App() {
       <section className="hero" id="hero">
         <div className="hero__badge">
           <span className="hero__badge-dot" />
-          오픈소스 · AWS 기반
+          오픈소스 · AWS + Modal 서버리스 GPU
         </div>
 
         <h1 className="hero__title">
@@ -107,13 +107,13 @@ function App() {
                 <span className="command">curl -X POST /api/v1/tutor/chat \</span>
               </span>
               <span className="line">
-                <span className="command">  -d '{`{"message": "복수전공 신청 기준이 어떻게 되나요?"}`}'</span>
+                <span className="command">  -d '{`{"message": "2023학번 심컴 졸업학점 몇 학점이야?"}`}'</span>
               </span>
               <span className="line">&nbsp;</span>
               <span className="line">
                 <span className="success">✓ </span>
-                <span className="highlight">RAG 검색 완료</span>
-                <span className="output"> — 3개 문서에서 근거 확인</span>
+                <span className="highlight">하이브리드 검색 완료</span>
+                <span className="output"> — 기준 학기 공지 5건에서 근거 확인</span>
               </span>
               <span className="line">&nbsp;</span>
               <span className="line">
@@ -121,17 +121,15 @@ function App() {
               </span>
               <span className="line">
                 <span className="output">  "answer": "</span>
-                <span className="command">복수전공 신청은 2학년 1학기부터 가능하며,</span>
+                <span className="command">2023학번 심컴은 총 140학점 이상이에요.</span>
               </span>
               <span className="line">
-                <span className="command">            평점 3.0 이상이어야 합니다.</span>
+                <span className="command">            공학전공 60학점(설계 14학점) 포함입니다.</span>
                 <span className="output">",</span>
               </span>
               <span className="line">
                 <span className="output">  "sources": [</span>
-                <span className="highlight">"학사규정.pdf"</span>
-                <span className="output">, </span>
-                <span className="highlight">"FAQ.txt"</span>
+                <span className="highlight">"심화컴퓨터공학프로그램 졸업요건"</span>
                 <span className="output">]</span>
               </span>
               <span className="line">
@@ -167,10 +165,10 @@ function App() {
                 대학 공식 문서 기반 RAG로 환각을 줄이고, 출처를 함께 제시하는 24시간 맞춤형 답변을 제공합니다.
               </p>
               <ul className="feature-card__list">
-                <li>학사 규정·진로·취업 정보 실시간 질의응답</li>
-                <li>답변마다 출처 문서 각주 자동 제공</li>
-                <li>학생 질문을 강의별로 분류·저장</li>
-                <li>Llama 3.1 8B 기반 · 학생용 LoRA 어댑터 학습·평가</li>
+                <li>학사 공지·강의계획서 기반 질의응답, 답변마다 출처 공지 제시</li>
+                <li>질문의 학기·학번·졸업 시기를 해석해 해당 학기 자료로 답변</li>
+                <li>학기·분반이 애매하면 선택지 버튼으로 되묻고 대화 이어가기</li>
+                <li>Llama 3.1 8B + RAFT 방식으로 학습한 LoRA 어댑터</li>
               </ul>
               <Link to="/chat" className="btn btn--secondary" style={{ marginTop: '1.25rem', display: 'inline-block' }}>
                 AI 튜터 체험하기 →
@@ -181,13 +179,13 @@ function App() {
             <div className="feature-card">
               <h3 className="feature-card__title">AI 어드바이저 — 교수용</h3>
               <p className="feature-card__desc">
-                학생 질문 패턴을 AI가 분석하여 교수자에게 구조화된 인사이트를 제공합니다.
+                AI 튜터에 들어온 학생 질문 기록(최근 4개월)을 Claude가 분석해 교수자의 질문에 답합니다.
               </p>
               <ul className="feature-card__list">
-                <li>학생 질문 전반적 요약 (3~4문장)</li>
-                <li>핵심 키워드 자동 추출 (3~5개)</li>
-                <li>교수자를 위한 맞춤 액션 추천</li>
-                <li>JSON 구조화 출력으로 대시보드 연동</li>
+                <li>과목별로 많이 나온 질문을 주제별로 묶어 건수와 함께 제시</li>
+                <li>학생들이 어려워하는 부분 분석</li>
+                <li>종합 리포트 작성</li>
+                <li>학생 질문을 바탕으로 퀴즈·시험문제 생성</li>
               </ul>
               <Link to="/advisor" className="btn btn--secondary" style={{ marginTop: '1.25rem', display: 'inline-block' }}>
                 어드바이저 리포트 보기 →
@@ -240,22 +238,22 @@ function App() {
             <div className="pipeline__stage">
               <div className="pipeline__number">3</div>
               <h3 className="pipeline__stage-title">Fine-Tuning</h3>
-              <p className="pipeline__stage-tech">Llama 3.1 8B + LoRA</p>
+              <p className="pipeline__stage-tech">Llama 3.1 8B + RAFT LoRA</p>
               <p className="pipeline__stage-desc">
-                Llama 3.1 8B Instruct를 LoRA(rank 16)로
-                대학 도메인에 맞춰 학습하고,
-                Base · RAG · LoRA 세 조건을 비교 평가합니다.
+                검색된 정답 공지와 방해 공지를 함께 넣어 학습하는
+                RAFT 방식으로 LoRA(rank 16)를 학습하고,
+                Base+RAG와 비교 평가합니다.
               </p>
             </div>
 
             <div className="pipeline__stage">
               <div className="pipeline__number">4</div>
               <h3 className="pipeline__stage-title">RAG Serving</h3>
-              <p className="pipeline__stage-tech">FastAPI + ChromaDB</p>
+              <p className="pipeline__stage-tech">FastAPI + ChromaDB + vLLM</p>
               <p className="pipeline__stage-desc">
-                BGE-M3 임베딩 + ChromaDB 벡터 검색으로
-                근거 문서를 찾아 Ollama의 Llama 3.1 8B가
-                답변과 출처를 함께 생성합니다.
+                BGE-M3 벡터 검색과 BM25 키워드 검색을 합쳐
+                기준 학기 공지를 찾고, Modal GPU의 vLLM이
+                Llama 3.1 8B + LoRA로 답변과 출처를 생성합니다.
               </p>
             </div>
 
@@ -285,7 +283,7 @@ function App() {
           </h2>
           <p className="section__description">
             4개 독립 레포지토리, GitHub Actions CI/CD,
-            AWS ECR 기반 자동 배포 파이프라인.
+            AWS ECR 기반 자동 배포와 Modal 서버리스 GPU 추론.
           </p>
         </div>
 
@@ -301,15 +299,15 @@ function App() {
   │  │   └── /ai/   → `}<span className="blue">AI 서비스</span>{` (FastAPI)       :8000 │    │
   │  └───────────────────────────────────────────┘    │
   │                                                   │
-  │  `}<span className="dim">PostgreSQL 16  ·  Redis 7  ·  ChromaDB</span>{`          │
+  │  `}<span className="dim">PostgreSQL 16  ·  ChromaDB(AI 컨테이너 내장)</span>{`   │
   └─────────────────────────────────────────────────┘
-                          │ 
-               (LLM 추론 연동)
+                          │
+              (OpenAI 호환 API 호출)
                           ▼
   ┌─────────────────────────────────────────────────┐
-  │  `}<span className="accent">Ollama</span>{` (LLM 추론 서버)                          │
-  │   - 호스트에서 실행, AI 컨테이너가 연결            │
-  │   - Llama 3.1 8B 모델 추론                        │
+  │  `}<span className="accent">Modal</span>{` (서버리스 GPU · LLM 추론)                │
+  │   - vLLM으로 Llama 3.1 8B + LoRA 어댑터 서빙    │
+  │   - 요청이 들어올 때만 GPU 컨테이너 기동        │
   └─────────────────────────────────────────────────┘`}
           </pre>
         </div>
@@ -329,17 +327,17 @@ function App() {
             <div className="tech-item">
               <span className="tech-item__icon">⚡</span>
               <div className="tech-item__name">FastAPI</div>
-              <div className="tech-item__desc">LangChain 0.3 + RAG</div>
+              <div className="tech-item__desc">LangChain + 하이브리드 RAG</div>
             </div>
             <div className="tech-item">
               <span className="tech-item__icon">🦙</span>
               <div className="tech-item__name">Llama 3.1 8B</div>
-              <div className="tech-item__desc">LoRA Fine-Tuning</div>
+              <div className="tech-item__desc">RAFT LoRA · Modal vLLM</div>
             </div>
             <div className="tech-item">
               <span className="tech-item__icon">🔍</span>
               <div className="tech-item__name">ChromaDB</div>
-              <div className="tech-item__desc">BGE-M3 임베딩</div>
+              <div className="tech-item__desc">BGE-M3 + BM25</div>
             </div>
             <div className="tech-item">
               <span className="tech-item__icon">🐘</span>
@@ -402,7 +400,7 @@ function App() {
                     <span className="command">cp .env.dev.example .env.dev</span>{'\n'}
                     <span className="prompt">$ </span>
                     <span className="command">nano .env.dev</span>
-                    <span className="comment">   # API 키, DB 비밀번호 입력</span>
+                    <span className="comment">   # DB 비밀번호, ANTHROPIC_API_KEY, VLLM_BASE_URL(Modal) 입력</span>
                   </div>
                 </div>
               </div>
