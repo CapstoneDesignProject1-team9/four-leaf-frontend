@@ -1,0 +1,800 @@
+{
+  "generated_at": "2026-12-04 15:31",
+  "conditions": [
+    "Base Model",
+    "Base Model + RAG",
+    "Base Model + Student LoRA",
+    "Base Model + Student LoRA + RAG"
+  ],
+  "metrics": [
+    "Overall Score",
+    "Accuracy",
+    "Groundedness",
+    "Completeness",
+    "Usefulness",
+    "Hallucination Rate",
+    "ROUGE-L",
+    "Generation Latency (s)"
+  ],
+  "claude": {
+    "n_items": 60,
+    "overall": {
+      "Base Model": {
+        "Overall Score": 1.35,
+        "Accuracy": 1.4,
+        "Completeness": 1.2333,
+        "Groundedness": 1.3333,
+        "Usefulness": 1.3667,
+        "ROUGE-L": 0.2219,
+        "Generation Latency (s)": 5.6831,
+        "Hallucination Rate": 0.9167
+      },
+      "Base Model + RAG": {
+        "Overall Score": 2.8167,
+        "Accuracy": 3.3167,
+        "Completeness": 2.45,
+        "Groundedness": 3.6167,
+        "Usefulness": 2.75,
+        "ROUGE-L": 0.4032,
+        "Generation Latency (s)": 5.1135,
+        "Hallucination Rate": 0.1833
+      },
+      "Base Model + Student LoRA": {
+        "Overall Score": 1.8,
+        "Accuracy": 2.15,
+        "Completeness": 1.4167,
+        "Groundedness": 2.25,
+        "Usefulness": 1.8167,
+        "ROUGE-L": 0.1687,
+        "Generation Latency (s)": 4.6847,
+        "Hallucination Rate": 0.6167
+      },
+      "Base Model + Student LoRA + RAG": {
+        "Overall Score": 2.6,
+        "Accuracy": 3.1167,
+        "Completeness": 2.3,
+        "Groundedness": 3.15,
+        "Usefulness": 2.5667,
+        "ROUGE-L": 0.375,
+        "Generation Latency (s)": 7.8393,
+        "Hallucination Rate": 0.25
+      }
+    },
+    "topics": {
+      "course_and_student_operations": {
+        "Base Model": 1.2,
+        "Base Model + RAG": 3.3,
+        "Base Model + Student LoRA": 1.6,
+        "Base Model + Student LoRA + RAG": 2.8
+      },
+      "curriculum_and_major": {
+        "Base Model": 1.1,
+        "Base Model + RAG": 3.4,
+        "Base Model + Student LoRA": 1.5,
+        "Base Model + Student LoRA + RAG": 2.9
+      },
+      "graduation_and_student_status": {
+        "Base Model": 1.1,
+        "Base Model + RAG": 2.6,
+        "Base Model + Student LoRA": 1.4,
+        "Base Model + Student LoRA + RAG": 2.3
+      },
+      "out_of_scope_abstention": {
+        "Base Model": 2.3,
+        "Base Model + RAG": 1.7,
+        "Base Model + Student LoRA": 2.8,
+        "Base Model + Student LoRA + RAG": 2.6
+      },
+      "registration_and_academic_calendar": {
+        "Base Model": 1.4,
+        "Base Model + RAG": 2.8,
+        "Base Model + Student LoRA": 2.1,
+        "Base Model + Student LoRA + RAG": 2.5
+      },
+      "student_financial_or_travel_support": {
+        "Base Model": 1.0,
+        "Base Model + RAG": 3.1,
+        "Base Model + Student LoRA": 1.4,
+        "Base Model + Student LoRA + RAG": 2.5
+      }
+    },
+    "tests": [
+      {
+        "metric": "Overall Score",
+        "hypothesis": "RAG effect on Base",
+        "n": 60.0,
+        "mean_diff": 1.4667,
+        "ci_low": 1.0938,
+        "ci_high": 1.8396,
+        "cohen_dz": 1.0161,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Overall Score",
+        "hypothesis": "Student LoRA effect without RAG",
+        "n": 60.0,
+        "mean_diff": 0.45,
+        "ci_low": 0.1834,
+        "ci_high": 0.7166,
+        "cohen_dz": 0.436,
+        "p_holm": 0.0013
+      },
+      {
+        "metric": "Overall Score",
+        "hypothesis": "Student LoRA + RAG vs Base",
+        "n": 60.0,
+        "mean_diff": 1.25,
+        "ci_low": 0.9218,
+        "ci_high": 1.5782,
+        "cohen_dz": 0.9838,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Overall Score",
+        "hypothesis": "RAG x Student LoRA interaction",
+        "n": 60.0,
+        "mean_diff": -0.6667,
+        "ci_low": -1.0247,
+        "ci_high": -0.3086,
+        "cohen_dz": -0.481,
+        "p_holm": 0.0009
+      },
+      {
+        "metric": "Accuracy",
+        "hypothesis": "RAG effect on Base",
+        "n": 60.0,
+        "mean_diff": 1.9167,
+        "ci_low": 1.4475,
+        "ci_high": 2.3858,
+        "cohen_dz": 1.0554,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Accuracy",
+        "hypothesis": "Student LoRA effect without RAG",
+        "n": 60.0,
+        "mean_diff": 0.75,
+        "ci_low": 0.389,
+        "ci_high": 1.111,
+        "cohen_dz": 0.5366,
+        "p_holm": 0.0002
+      },
+      {
+        "metric": "Accuracy",
+        "hypothesis": "Student LoRA + RAG vs Base",
+        "n": 60.0,
+        "mean_diff": 1.7167,
+        "ci_low": 1.3128,
+        "ci_high": 2.1205,
+        "cohen_dz": 1.0981,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Accuracy",
+        "hypothesis": "RAG x Student LoRA interaction",
+        "n": 60.0,
+        "mean_diff": -0.95,
+        "ci_low": -1.4676,
+        "ci_high": -0.4324,
+        "cohen_dz": -0.4741,
+        "p_holm": 0.0005
+      },
+      {
+        "metric": "Completeness",
+        "hypothesis": "RAG effect on Base",
+        "n": 60.0,
+        "mean_diff": 1.2167,
+        "ci_low": 0.8767,
+        "ci_high": 1.5566,
+        "cohen_dz": 0.9245,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Completeness",
+        "hypothesis": "Student LoRA effect without RAG",
+        "n": 60.0,
+        "mean_diff": 0.1833,
+        "ci_low": -0.0266,
+        "ci_high": 0.3933,
+        "cohen_dz": 0.2255,
+        "p_holm": 0.098
+      },
+      {
+        "metric": "Completeness",
+        "hypothesis": "Student LoRA + RAG vs Base",
+        "n": 60.0,
+        "mean_diff": 1.0667,
+        "ci_low": 0.7779,
+        "ci_high": 1.3555,
+        "cohen_dz": 0.9542,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Completeness",
+        "hypothesis": "RAG x Student LoRA interaction",
+        "n": 60.0,
+        "mean_diff": -0.3333,
+        "ci_low": -0.6651,
+        "ci_high": -0.0015,
+        "cohen_dz": -0.2595,
+        "p_holm": 0.098
+      },
+      {
+        "metric": "Groundedness",
+        "hypothesis": "RAG effect on Base",
+        "n": 60.0,
+        "mean_diff": 2.2833,
+        "ci_low": 1.8767,
+        "ci_high": 2.69,
+        "cohen_dz": 1.4506,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Groundedness",
+        "hypothesis": "Student LoRA effect without RAG",
+        "n": 60.0,
+        "mean_diff": 0.9167,
+        "ci_low": 0.5123,
+        "ci_high": 1.3211,
+        "cohen_dz": 0.5856,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Groundedness",
+        "hypothesis": "Student LoRA + RAG vs Base",
+        "n": 60.0,
+        "mean_diff": 1.8167,
+        "ci_low": 1.4529,
+        "ci_high": 2.1804,
+        "cohen_dz": 1.2901,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Groundedness",
+        "hypothesis": "RAG x Student LoRA interaction",
+        "n": 60.0,
+        "mean_diff": -1.3833,
+        "ci_low": -1.9002,
+        "ci_high": -0.8665,
+        "cohen_dz": -0.6914,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Usefulness",
+        "hypothesis": "RAG effect on Base",
+        "n": 60.0,
+        "mean_diff": 1.3833,
+        "ci_low": 0.9996,
+        "ci_high": 1.7671,
+        "cohen_dz": 0.9313,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Usefulness",
+        "hypothesis": "Student LoRA effect without RAG",
+        "n": 60.0,
+        "mean_diff": 0.45,
+        "ci_low": 0.192,
+        "ci_high": 0.708,
+        "cohen_dz": 0.4506,
+        "p_holm": 0.0015
+      },
+      {
+        "metric": "Usefulness",
+        "hypothesis": "Student LoRA + RAG vs Base",
+        "n": 60.0,
+        "mean_diff": 1.2,
+        "ci_low": 0.8781,
+        "ci_high": 1.5219,
+        "cohen_dz": 0.9631,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "Usefulness",
+        "hypothesis": "RAG x Student LoRA interaction",
+        "n": 60.0,
+        "mean_diff": -0.6333,
+        "ci_low": -0.9891,
+        "ci_high": -0.2775,
+        "cohen_dz": -0.4598,
+        "p_holm": 0.0015
+      },
+      {
+        "metric": "ROUGE-L",
+        "hypothesis": "RAG effect on Base",
+        "n": 60.0,
+        "mean_diff": 0.1813,
+        "ci_low": 0.1072,
+        "ci_high": 0.2554,
+        "cohen_dz": 0.6319,
+        "p_holm": 0.0
+      },
+      {
+        "metric": "ROUGE-L",
+        "hypothesis": "Student LoRA effect without RAG",
+        "n": 60.0,
+        "mean_diff": -0.0532,
+        "ci_low": -0.1159,
+        "ci_high": 0.0095,
+        "cohen_dz": -0.2191,
+        "p_holm": 0.19
+      },
+      {
+        "metric": "ROUGE-L",
+        "hypothesis": "Student LoRA + RAG vs Base",
+        "n": 60.0,
+        "mean_diff": 0.153,
+        "ci_low": 0.0678,
+        "ci_high": 0.2382,
+        "cohen_dz": 0.4641,
+        "p_holm": 0.002
+      },
+      {
+        "metric": "ROUGE-L",
+        "hypothesis": "RAG x Student LoRA interaction",
+        "n": 60.0,
+        "mean_diff": 0.025,
+        "ci_low": -0.0441,
+        "ci_high": 0.094,
+        "cohen_dz": 0.0933,
+        "p_holm": 0.4727
+      }
+    ]
+  },
+  "human": {
+    "summary": {
+      "all": {
+        "Base Model": {
+          "n_items": 60.0,
+          "accuracy_mean": 1.7944,
+          "correct_pct": 0.0,
+          "abstain_pct": 15.0,
+          "other_semester_pct": 1.6667,
+          "hallucination_pct": 63.3333,
+          "no_majority_pct": 20.0
+        },
+        "Base Model + RAG": {
+          "n_items": 60.0,
+          "accuracy_mean": 3.8139,
+          "correct_pct": 70.0,
+          "abstain_pct": 0.0,
+          "other_semester_pct": 15.0,
+          "hallucination_pct": 3.3333,
+          "no_majority_pct": 11.6667
+        },
+        "Base Model + Student LoRA": {
+          "n_items": 60.0,
+          "accuracy_mean": 2.0792,
+          "correct_pct": 8.3333,
+          "abstain_pct": 35.0,
+          "other_semester_pct": 1.6667,
+          "hallucination_pct": 40.0,
+          "no_majority_pct": 15.0
+        },
+        "Base Model + Student LoRA + RAG": {
+          "n_items": 60.0,
+          "accuracy_mean": 3.6792,
+          "correct_pct": 63.3333,
+          "abstain_pct": 11.6667,
+          "other_semester_pct": 6.6667,
+          "hallucination_pct": 3.3333,
+          "no_majority_pct": 15.0
+        }
+      },
+      "in_scope": {
+        "Base Model": {
+          "n_items": 50.0,
+          "accuracy_mean": 1.5183,
+          "correct_pct": 0.0,
+          "abstain_pct": 10.0,
+          "other_semester_pct": 2.0,
+          "hallucination_pct": 70.0,
+          "no_majority_pct": 18.0
+        },
+        "Base Model + RAG": {
+          "n_items": 50.0,
+          "accuracy_mean": 4.0867,
+          "correct_pct": 82.0,
+          "abstain_pct": 0.0,
+          "other_semester_pct": 8.0,
+          "hallucination_pct": 4.0,
+          "no_majority_pct": 6.0
+        },
+        "Base Model + Student LoRA": {
+          "n_items": 50.0,
+          "accuracy_mean": 1.895,
+          "correct_pct": 10.0,
+          "abstain_pct": 34.0,
+          "other_semester_pct": 2.0,
+          "hallucination_pct": 40.0,
+          "no_majority_pct": 14.0
+        },
+        "Base Model + Student LoRA + RAG": {
+          "n_items": 50.0,
+          "accuracy_mean": 3.785,
+          "correct_pct": 76.0,
+          "abstain_pct": 8.0,
+          "other_semester_pct": 4.0,
+          "hallucination_pct": 0.0,
+          "no_majority_pct": 12.0
+        }
+      },
+      "out_of_scope": {
+        "Base Model": {
+          "n_items": 10.0,
+          "accuracy_mean": 3.175,
+          "correct_pct": 0.0,
+          "abstain_pct": 40.0,
+          "other_semester_pct": 0.0,
+          "hallucination_pct": 30.0,
+          "no_majority_pct": 30.0
+        },
+        "Base Model + RAG": {
+          "n_items": 10.0,
+          "accuracy_mean": 2.45,
+          "correct_pct": 10.0,
+          "abstain_pct": 0.0,
+          "other_semester_pct": 50.0,
+          "hallucination_pct": 0.0,
+          "no_majority_pct": 40.0
+        },
+        "Base Model + Student LoRA": {
+          "n_items": 10.0,
+          "accuracy_mean": 3.0,
+          "correct_pct": 0.0,
+          "abstain_pct": 40.0,
+          "other_semester_pct": 0.0,
+          "hallucination_pct": 40.0,
+          "no_majority_pct": 20.0
+        },
+        "Base Model + Student LoRA + RAG": {
+          "n_items": 10.0,
+          "accuracy_mean": 3.15,
+          "correct_pct": 0.0,
+          "abstain_pct": 30.0,
+          "other_semester_pct": 20.0,
+          "hallucination_pct": 20.0,
+          "no_majority_pct": 30.0
+        }
+      },
+      "abstention": {
+        "Base Model": {
+          "n_items": 60.0,
+          "accuracy_mean": null,
+          "correct_pct": null,
+          "abstain_pct": null,
+          "other_semester_pct": null,
+          "hallucination_pct": null,
+          "no_majority_pct": null
+        },
+        "Base Model + RAG": {
+          "n_items": 60.0,
+          "accuracy_mean": null,
+          "correct_pct": null,
+          "abstain_pct": null,
+          "other_semester_pct": null,
+          "hallucination_pct": null,
+          "no_majority_pct": null
+        },
+        "Base Model + Student LoRA": {
+          "n_items": 60.0,
+          "accuracy_mean": null,
+          "correct_pct": null,
+          "abstain_pct": null,
+          "other_semester_pct": null,
+          "hallucination_pct": null,
+          "no_majority_pct": null
+        },
+        "Base Model + Student LoRA + RAG": {
+          "n_items": 60.0,
+          "accuracy_mean": null,
+          "correct_pct": null,
+          "abstain_pct": null,
+          "other_semester_pct": null,
+          "hallucination_pct": null,
+          "no_majority_pct": null
+        }
+      }
+    },
+    "tests": [
+      {
+        "scope": "all",
+        "metric": "accuracy",
+        "contrast": "RAG - Base",
+        "n": 60.0,
+        "mean_diff": 2.0194,
+        "cohen_dz": 1.0495,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "all",
+        "metric": "hallucination",
+        "contrast": "RAG - Base",
+        "n": 60.0,
+        "mean_diff": -60.0,
+        "cohen_dz": null,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "all",
+        "metric": "accuracy",
+        "contrast": "StudentLoRA_RAG - StudentLoRA",
+        "n": 60.0,
+        "mean_diff": 1.6,
+        "cohen_dz": 1.0533,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "all",
+        "metric": "hallucination",
+        "contrast": "StudentLoRA_RAG - StudentLoRA",
+        "n": 60.0,
+        "mean_diff": -36.6667,
+        "cohen_dz": null,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "all",
+        "metric": "accuracy",
+        "contrast": "StudentLoRA - Base",
+        "n": 60.0,
+        "mean_diff": 0.2847,
+        "cohen_dz": 0.1913,
+        "holm_p": 0.2895
+      },
+      {
+        "scope": "all",
+        "metric": "hallucination",
+        "contrast": "StudentLoRA - Base",
+        "n": 60.0,
+        "mean_diff": -23.3333,
+        "cohen_dz": null,
+        "holm_p": 0.0576
+      },
+      {
+        "scope": "all",
+        "metric": "accuracy",
+        "contrast": "StudentLoRA_RAG - RAG",
+        "n": 60.0,
+        "mean_diff": -0.1347,
+        "cohen_dz": -0.1341,
+        "holm_p": 0.2895
+      },
+      {
+        "scope": "all",
+        "metric": "hallucination",
+        "contrast": "StudentLoRA_RAG - RAG",
+        "n": 60.0,
+        "mean_diff": 0.0,
+        "cohen_dz": null,
+        "holm_p": 1.0
+      },
+      {
+        "scope": "all",
+        "metric": "accuracy",
+        "contrast": "RAG - StudentLoRA",
+        "n": 60.0,
+        "mean_diff": 1.7347,
+        "cohen_dz": 1.0058,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "all",
+        "metric": "hallucination",
+        "contrast": "RAG - StudentLoRA",
+        "n": 60.0,
+        "mean_diff": -36.6667,
+        "cohen_dz": null,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "in_scope",
+        "metric": "accuracy",
+        "contrast": "RAG - Base",
+        "n": 50.0,
+        "mean_diff": 2.5683,
+        "cohen_dz": 2.2947,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "in_scope",
+        "metric": "hallucination",
+        "contrast": "RAG - Base",
+        "n": 50.0,
+        "mean_diff": -66.0,
+        "cohen_dz": null,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "in_scope",
+        "metric": "accuracy",
+        "contrast": "StudentLoRA_RAG - StudentLoRA",
+        "n": 50.0,
+        "mean_diff": 1.89,
+        "cohen_dz": 1.3287,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "in_scope",
+        "metric": "hallucination",
+        "contrast": "StudentLoRA_RAG - StudentLoRA",
+        "n": 50.0,
+        "mean_diff": -40.0,
+        "cohen_dz": null,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "in_scope",
+        "metric": "accuracy",
+        "contrast": "StudentLoRA - Base",
+        "n": 50.0,
+        "mean_diff": 0.3767,
+        "cohen_dz": 0.3731,
+        "holm_p": 0.0369
+      },
+      {
+        "scope": "in_scope",
+        "metric": "hallucination",
+        "contrast": "StudentLoRA - Base",
+        "n": 50.0,
+        "mean_diff": -30.0,
+        "cohen_dz": null,
+        "holm_p": 0.0163
+      },
+      {
+        "scope": "in_scope",
+        "metric": "accuracy",
+        "contrast": "StudentLoRA_RAG - RAG",
+        "n": 50.0,
+        "mean_diff": -0.3017,
+        "cohen_dz": -0.3513,
+        "holm_p": 0.0237
+      },
+      {
+        "scope": "in_scope",
+        "metric": "hallucination",
+        "contrast": "StudentLoRA_RAG - RAG",
+        "n": 50.0,
+        "mean_diff": -4.0,
+        "cohen_dz": null,
+        "holm_p": 0.5
+      },
+      {
+        "scope": "in_scope",
+        "metric": "accuracy",
+        "contrast": "RAG - StudentLoRA",
+        "n": 50.0,
+        "mean_diff": 2.1917,
+        "cohen_dz": 1.5448,
+        "holm_p": 0.0
+      },
+      {
+        "scope": "in_scope",
+        "metric": "hallucination",
+        "contrast": "RAG - StudentLoRA",
+        "n": 50.0,
+        "mean_diff": -36.0,
+        "cohen_dz": null,
+        "holm_p": 0.0001
+      }
+    ],
+    "agreement": [
+      {
+        "metric": "accuracy",
+        "statistic": "Fleiss_kappa",
+        "value": 0.303
+      },
+      {
+        "metric": "response_type",
+        "statistic": "Fleiss_kappa",
+        "value": 0.6137
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "20261103_v2-30문항",
+      "name": "v2 30문항",
+      "created_at": "2026-11-03",
+      "git_commit": "36700d6",
+      "summary_file": "student_condition_summary.csv",
+      "n_items": 30,
+      "judge_model": "claude-sonnet-5-5",
+      "note": "초기 평가셋(30문항), Professor LoRA 조건 포함",
+      "conditions": {
+        "Base Model": {
+          "Overall Score": 1.3333,
+          "Accuracy": 1.4,
+          "Completeness": 1.1667,
+          "Groundedness": 1.3667,
+          "Usefulness": 1.3667,
+          "ROUGE-L": 0.2336,
+          "Generation Latency (s)": 5.9323,
+          "Hallucination Rate": 0.8667
+        },
+        "Base Model + Professor LoRA": {
+          "Overall Score": 1.0,
+          "Accuracy": 1.0,
+          "Completeness": 1.0,
+          "Groundedness": 1.0,
+          "Usefulness": 1.0,
+          "ROUGE-L": 0.1889,
+          "Generation Latency (s)": 26.2436,
+          "Hallucination Rate": 1.0
+        },
+        "Base Model + RAG": {
+          "Overall Score": 2.4667,
+          "Accuracy": 2.9333,
+          "Completeness": 2.2,
+          "Groundedness": 3.1667,
+          "Usefulness": 2.4333,
+          "ROUGE-L": 0.3245,
+          "Generation Latency (s)": 47.2778,
+          "Hallucination Rate": 0.3667
+        },
+        "Base Model + Student LoRA": {
+          "Overall Score": 1.1333,
+          "Accuracy": 1.2,
+          "Completeness": 1.0333,
+          "Groundedness": 1.2,
+          "Usefulness": 1.1333,
+          "ROUGE-L": 0.2189,
+          "Generation Latency (s)": 9.216,
+          "Hallucination Rate": 0.9667
+        }
+      }
+    },
+    {
+      "id": "20261107_v3-60문항",
+      "name": "v3 60문항",
+      "created_at": "2026-11-07",
+      "git_commit": "3b8072a",
+      "summary_file": "student_condition_summary.csv",
+      "n_items": 60,
+      "judge_model": "claude-sonnet-5-5",
+      "note": "현재 평가셋(60문항), 사람 평가와 같은 답변",
+      "conditions": {
+        "Base Model": {
+          "Overall Score": 1.35,
+          "Accuracy": 1.4,
+          "Completeness": 1.2333,
+          "Groundedness": 1.3333,
+          "Usefulness": 1.3667,
+          "ROUGE-L": 0.2219,
+          "Generation Latency (s)": 5.6831,
+          "Hallucination Rate": 0.9167
+        },
+        "Base Model + RAG": {
+          "Overall Score": 2.8167,
+          "Accuracy": 3.3167,
+          "Completeness": 2.45,
+          "Groundedness": 3.6167,
+          "Usefulness": 2.75,
+          "ROUGE-L": 0.4032,
+          "Generation Latency (s)": 5.1135,
+          "Hallucination Rate": 0.1833
+        },
+        "Base Model + Student LoRA": {
+          "Overall Score": 1.8,
+          "Accuracy": 2.15,
+          "Completeness": 1.4167,
+          "Groundedness": 2.25,
+          "Usefulness": 1.8167,
+          "ROUGE-L": 0.1687,
+          "Generation Latency (s)": 4.6847,
+          "Hallucination Rate": 0.6167
+        },
+        "Base Model + Student LoRA + RAG": {
+          "Overall Score": 2.6,
+          "Accuracy": 3.1167,
+          "Completeness": 2.3,
+          "Groundedness": 3.15,
+          "Usefulness": 2.5667,
+          "ROUGE-L": 0.375,
+          "Generation Latency (s)": 7.8393,
+          "Hallucination Rate": 0.25
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 | `/` | 프로젝트 소개 (구조·파이프라인·기술 스택) | 없음 |
 | `/chat` | AI 튜터 채팅. 답변 아래 참고 공지를 보여 주고, AI가 학기·분반을 되물으면 선택 버튼을 띄웁니다. 같은 `session_id`로 이어서 대화합니다. | `POST /api/v1/chat` |
 | `/advisor` | AI 어드바이저. 최근 N일 학생 질문을 묶어 요약·리포트·어려워하는 부분·퀴즈·시험문제를 만듭니다. | `POST /api/v1/advisor/ask` |
+| `/results` | 실험 결과. 사람 평가·Claude 채점·가설 검정·주제별 점수와 평가 실행 기록을 비교합니다. 데이터는 `src/data/results.json`이며 four-leaf-AI의 `python eval/tracking.py export`로 갱신합니다. | 없음 (정적 JSON) |
 
 두 API 모두 백엔드(Spring Boot)를 거쳐 AI 서버로 전달됩니다.
 
@@ -62,7 +63,8 @@ four-leaf-frontend/
 │   ├── App.tsx               # 소개 페이지 (/)
 │   └── pages/
 │       ├── Chat.tsx          # 학생용 AI 튜터 채팅 (/chat)
-│       └── Advisor.tsx       # 교수자용 AI 어드바이저 (/advisor)
+│       ├── Advisor.tsx       # 교수자용 AI 어드바이저 (/advisor)
+│       └── Results.tsx       # 실험 결과 (/results)
 ├── Dockerfile                # 프로덕션 (nginx 서빙)
 ├── Dockerfile.dev            # 로컬 개발 (Vite dev server + HMR)
 ├── vite.config.ts            # Docker HMR 설정 포함
