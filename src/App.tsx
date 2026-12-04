@@ -46,6 +46,7 @@ function App() {
             <li><a href="#get-started">시작하기</a></li>
             <li><Link to="/chat">AI 튜터</Link></li>
             <li><Link to="/advisor">AI 어드바이저</Link></li>
+            <li><Link to="/results">실험 결과</Link></li>
           </ul>
           <a
             className="nav__cta"
