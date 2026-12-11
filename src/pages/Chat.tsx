@@ -44,9 +44,49 @@ function Chat() {
     setInputValue('')
     setIsTyping(true)
 
+    // 스트림 이벤트(NDJSON): delta = 답변 조각, done = 최종 응답, error = 실패 안내
+    let started = false
+    let finished = false
+    const appendPiece = (text: string) => {
+      if (!started) {
+        started = true
+        setMessages((prev) => [...prev, { role: 'assistant', content: text }])
+      } else {
+        setMessages((prev) => {
+          const last = prev[prev.length - 1]
+          return [...prev.slice(0, -1), { ...last, content: last.content + text }]
+        })
+      }
+    }
+    // 조각을 보여주던 말풍선이 있으면 그 자리를 최종 메시지로 바꾼다.
+    const finish = (msg: ChatMessage) => {
+      finished = true
+      const replace = started
+      setMessages((prev) => (replace ? [...prev.slice(0, -1), msg] : [...prev, msg]))
+    }
+    const handleEvent = (event: Record<string, any>) => {
+      if (event.type === 'delta') {
+        appendPiece(event.text ?? '')
+      } else if (event.type === 'done') {
+        const detectedCourse =
+          event.course_name && event.course_name !== '일반' && event.course_name !== '미지정'
+            ? event.course_name
+            : undefined
+        finish({
+          role: 'assistant',
+          content: event.answer || '답변을 가져오지 못했습니다.',
+          detectedCourse,
+          sources: Array.isArray(event.sources) ? event.sources : undefined,
+          options: Array.isArray(event.options) && event.options.length > 0 ? event.options : undefined,
+        })
+      } else if (event.type === 'error') {
+        finish({ role: 'assistant', content: event.detail || '답변을 생성하지 못했습니다.' })
+      }
+    }
+
     try {
-      // Route through Spring Boot; it forwards the request to the AI service.
-      const response = await fetch('/api/v1/chat', {
+      // Route through Spring Boot; it relays the AI service's answer stream.
+      const response = await fetch('/api/v1/chat/stream', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -57,32 +97,38 @@ function Chat() {
         }),
       })
 
-      if (!response.ok) {
+      if (!response.ok || !response.body) {
         throw new Error('서버와 연결할 수 없습니다.')
       }
 
-      const data = await response.json()
-      
-      const detectedCourse =
-        data.course_name && data.course_name !== '일반' && data.course_name !== '미지정'
-          ? data.course_name
-          : undefined
-
-      const aiMsg: ChatMessage = {
-        role: 'assistant',
-        content: data.answer || data.message || '답변을 가져오지 못했습니다.',
-        detectedCourse,
-        sources: Array.isArray(data.sources) ? data.sources : undefined,
-        options: Array.isArray(data.options) && data.options.length > 0 ? data.options : undefined,
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      for (;;) {
+        const { done, value } = await reader.read()
+        buffer += decoder.decode(value, { stream: !done })
+        const lines = buffer.split('\n')
+        buffer = done ? '' : lines.pop() ?? ''
+        for (const line of lines) {
+          if (line.trim()) handleEvent(JSON.parse(line))
+        }
+        if (done) break
       }
-      setMessages((prev) => [...prev, aiMsg])
+      if (!finished) {
+        throw new Error('답변 스트림이 중간에 끊겼습니다.')
+      }
     } catch (error) {
       console.error('Chat error:', error)
-      const errorMsg: ChatMessage = {
-        role: 'assistant',
-        content: '죄송합니다. 오류가 발생하여 답변을 생성하지 못했습니다. (서버 연결을 확인해주세요)',
+      // 받던 답변이 있으면 남겨 두고 끝에 안내만 붙인다.
+      if (started) {
+        appendPiece('\n\n(연결이 끊겨 답변이 중간에 멈췄습니다.)')
+      } else {
+        const errorMsg: ChatMessage = {
+          role: 'assistant',
+          content: '죄송합니다. 오류가 발생하여 답변을 생성하지 못했습니다. (서버 연결을 확인해주세요)',
+        }
+        setMessages((prev) => [...prev, errorMsg])
       }
-      setMessages((prev) => [...prev, errorMsg])
     } finally {
       setIsTyping(false)
     }
@@ -168,7 +214,8 @@ function Chat() {
             </div>
           ))}
 
-          {isTyping && (
+          {/* 첫 조각이 오면 말풍선이 생기므로 그 전까지만 점 세 개를 보여준다. */}
+          {isTyping && messages[messages.length - 1]?.role === 'user' && (
             <div className="chat-msg chat-msg--assistant">
               <div className="chat-avatar">🍀</div>
               <div className="chat-bubble-wrapper">
