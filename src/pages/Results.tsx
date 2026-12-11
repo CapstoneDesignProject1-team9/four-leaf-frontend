@@ -475,7 +475,7 @@ function Results() {
 EVAL_RUN_NAME="RAFT 10% e3" python eval/evaluate.py
 python eval/tracking.py export --out ../four-leaf-frontend/src/data/results.json`}</pre>
           <p className="rs-note">
-            지금 서비스 중인 RAFT 어댑터는 이 기록 이후에 학습해서 아직 위 표에 들어 있지 않습니다. 결과 갱신:{' '}
+            위 사람 평가·가설 검정은 처음 어댑터(v3) 기준이고, 서비스 중인 RAFT 어댑터는 실험 기록의 세 번째 실행(Claude 채점)에만 있습니다. 결과 갱신:{' '}
             {results.generated_at}
           </p>
         </section>
