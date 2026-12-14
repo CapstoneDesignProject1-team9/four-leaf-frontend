@@ -29,6 +29,33 @@ function Chat() {
   const [sessionId] = useState(() => 'sess_' + Math.random().toString(36).substring(2, 11))
   const chatEndRef = useRef<HTMLDivElement>(null)
   const isComposingRef = useRef(false)
+  // LLM 서버(Modal)가 켜져 있는지. null = 아직 모름
+  const [llmReady, setLlmReady] = useState<boolean | null>(null)
+
+  // 화면을 열자마자 LLM 서버를 깨워, 질문을 입력하는 동안 켜지게 한다.
+  // 켜지면 확인을 멈추므로 페이지를 열어 둬도 서버가 계속 켜져 있지는 않는다.
+  useEffect(() => {
+    let stopped = false
+    let timer: number | undefined
+    const check = async (triesLeft: number) => {
+      try {
+        const response = await fetch('/ai/api/v1/tutor/warmup')
+        const data = await response.json()
+        if (stopped) return
+        setLlmReady(Boolean(data.ready))
+        if (!data.ready && triesLeft > 1) {
+          timer = window.setTimeout(() => check(triesLeft - 1), 10_000)
+        }
+      } catch {
+        // 확인이 실패해도 질문은 할 수 있다. 서버가 꺼져 있으면 답변 대신 준비 중 안내가 나온다.
+      }
+    }
+    check(60) // 10초 간격, 최대 10분
+    return () => {
+      stopped = true
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -50,6 +77,7 @@ function Chat() {
     const appendPiece = (text: string) => {
       if (!started) {
         started = true
+        setLlmReady(true)
         setMessages((prev) => [...prev, { role: 'assistant', content: text }])
       } else {
         setMessages((prev) => {
@@ -164,6 +192,11 @@ function Chat() {
       {/* ─── Chat Body ─── */}
       <main className="chat-main">
         <div className="chat-messages">
+          {llmReady === false && (
+            <div className="chat-warmup" role="status">
+              AI 모델을 깨우는 중이에요. 준비되기 전에 질문하면 첫 답변이 1~2분 늦을 수 있어요.
+            </div>
+          )}
           {messages.map((msg, idx) => (
             <div key={idx} className={`chat-msg chat-msg--${msg.role}`}>
               {msg.role === 'assistant' && (
