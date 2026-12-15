@@ -61,10 +61,14 @@ four-leaf-frontend/
 ├── src/
 │   ├── main.tsx              # React 진입점
 │   ├── App.tsx               # 소개 페이지 (/)
+│   ├── App.css, index.css    # 소개 페이지 스타일, 전역 디자인 토큰
+│   ├── data/
+│   │   └── results.json      # 실험 결과 데이터 (four-leaf-AI에서 내보냄)
 │   └── pages/
 │       ├── Chat.tsx          # 학생용 AI 튜터 채팅 (/chat)
 │       ├── Advisor.tsx       # 교수자용 AI 어드바이저 (/advisor)
-│       └── Results.tsx       # 실험 결과 (/results)
+│       ├── Results.tsx       # 실험 결과 (/results)
+│       └── *.css             # 각 화면의 스타일
 ├── Dockerfile                # 프로덕션 (nginx 서빙)
 ├── Dockerfile.dev            # 로컬 개발 (Vite dev server + HMR)
 ├── vite.config.ts            # Docker HMR 설정 포함
