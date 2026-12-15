@@ -33,7 +33,7 @@
 사용자 브라우저
       │
       ▼
-  Nginx (80/443)  ← four-leaf-infra가 관리
+  Nginx (80)  ← four-leaf-infra가 관리 (HTTPS는 아직 적용하지 않음)
    ├── /        → Frontend  (React SPA)   :3000
    ├── /api/    → Backend   (Spring Boot) :8080
    └── /ai/     → AI 튜터  (FastAPI)     :8000
