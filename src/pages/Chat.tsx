@@ -17,6 +17,18 @@ type ChatSourceReference = {
   category?: string | null
 }
 
+// 답변에 섞여 오는 **굵게** 표시를 별표 대신 굵은 글씨로 보여 준다.
+// 닫히지 않은 별표(스트리밍 중간)는 그대로 둔다.
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+    part.length > 4 && part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  )
+}
+
 function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -213,7 +225,7 @@ function Chat() {
               )}
               <div className="chat-bubble-wrapper">
                 <div className="chat-bubble">
-                  <div className="chat-content">{msg.content}</div>
+                  <div className="chat-content">{renderInline(msg.content)}</div>
 
                   {/* AI가 자동으로 과목 질문을 감지했을 때 표시되는 스마트 뱃지 */}
                   {msg.detectedCourse && (
