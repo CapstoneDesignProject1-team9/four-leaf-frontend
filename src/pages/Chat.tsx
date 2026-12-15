@@ -29,6 +29,7 @@ function Chat() {
   const [sessionId] = useState(() => 'sess_' + Math.random().toString(36).substring(2, 11))
   const chatEndRef = useRef<HTMLDivElement>(null)
   const isComposingRef = useRef(false)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
   // LLM 서버(Modal)가 켜져 있는지. null = 아직 모름
   const [llmReady, setLlmReady] = useState<boolean | null>(null)
 
@@ -60,6 +61,14 @@ function Chat() {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
+
+  // 입력창을 글 길이에 맞춰 늘린다(CSS max-height 200px까지). 전송해서 비우면 한 줄로 돌아온다.
+  useEffect(() => {
+    const el = inputRef.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight}px`
+  }, [inputValue])
 
   const handleSend = async (text?: string) => {
     const userText = (text ?? inputValue).trim()
@@ -268,6 +277,8 @@ function Chat() {
       <footer className="chat-footer">
         <div className="chat-input-wrapper">
           <textarea
+            ref={inputRef}
+            aria-label="AI 튜터에게 보낼 질문"
             className="chat-input"
             placeholder="AI 튜터 네잎에게 질문하세요... (예: 수강신청 일정, 컴구 시험 범위 등)"
             value={inputValue}
