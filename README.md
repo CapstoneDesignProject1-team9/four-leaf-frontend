@@ -10,7 +10,7 @@
 | `/advisor` | AI 어드바이저. 최근 N일 학생 질문을 묶어 요약·리포트·어려워하는 부분·퀴즈·시험문제를 만듭니다. | `POST /api/v1/advisor/ask` |
 | `/results` | 실험 결과. 사람 평가·Claude 채점·가설 검정·주제별 점수와 평가 실행 기록을 비교합니다. 데이터는 `src/data/results.json`이며 four-leaf-AI의 `python eval/tracking.py export`로 갱신합니다. | 없음 (정적 JSON) |
 
-두 API 모두 백엔드(Spring Boot)를 거쳐 AI 서버로 전달됩니다.
+채팅과 어드바이저 API는 백엔드(Spring Boot)를 거쳐 AI 서버로 전달됩니다. 채팅 화면은 열리자마자 LLM 서버(Modal)를 깨우려고 `GET /ai/api/v1/tutor/warmup`을 AI 서버로 직접 호출하며, 준비되면 확인을 멈춥니다.
 
 ---
 
