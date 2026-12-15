@@ -104,7 +104,7 @@ function App() {
             <div className="hero__terminal-body">
               <span className="line">
                 <span className="prompt">$ </span>
-                <span className="command">curl -X POST /api/v1/tutor/chat \</span>
+                <span className="command">curl -X POST /api/v1/chat \</span>
               </span>
               <span className="line">
                 <span className="command">  -d '{`{"message": "2023학번 심컴 졸업학점 몇 학점이야?"}`}'</span>
