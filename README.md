@@ -76,7 +76,7 @@ four-leaf-frontend/
 
 ## 🔄 CI/CD 파이프라인
 
-### CI (`ci.yml`) — PR + main push
+### CI (`ci.yml`) — main·develop 대상 PR
 
 ```
 npm ci
