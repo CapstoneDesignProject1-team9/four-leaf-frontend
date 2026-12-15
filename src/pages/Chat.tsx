@@ -17,6 +17,18 @@ type ChatSourceReference = {
   category?: string | null
 }
 
+// 답변에 섞여 오는 **굵게** 표시를 별표 대신 굵은 글씨로 보여 준다.
+// 닫히지 않은 별표(스트리밍 중간)는 그대로 둔다.
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+    part.length > 4 && part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  )
+}
+
 function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -29,6 +41,7 @@ function Chat() {
   const [sessionId] = useState(() => 'sess_' + Math.random().toString(36).substring(2, 11))
   const chatEndRef = useRef<HTMLDivElement>(null)
   const isComposingRef = useRef(false)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
   // LLM 서버(Modal)가 켜져 있는지. null = 아직 모름
   const [llmReady, setLlmReady] = useState<boolean | null>(null)
 
@@ -60,6 +73,14 @@ function Chat() {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
+
+  // 입력창을 글 길이에 맞춰 늘린다(CSS max-height 200px까지). 전송해서 비우면 한 줄로 돌아온다.
+  useEffect(() => {
+    const el = inputRef.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight}px`
+  }, [inputValue])
 
   const handleSend = async (text?: string) => {
     const userText = (text ?? inputValue).trim()
@@ -204,7 +225,7 @@ function Chat() {
               )}
               <div className="chat-bubble-wrapper">
                 <div className="chat-bubble">
-                  <div className="chat-content">{msg.content}</div>
+                  <div className="chat-content">{renderInline(msg.content)}</div>
 
                   {/* AI가 자동으로 과목 질문을 감지했을 때 표시되는 스마트 뱃지 */}
                   {msg.detectedCourse && (
@@ -268,6 +289,8 @@ function Chat() {
       <footer className="chat-footer">
         <div className="chat-input-wrapper">
           <textarea
+            ref={inputRef}
+            aria-label="AI 튜터에게 보낼 질문"
             className="chat-input"
             placeholder="AI 튜터 네잎에게 질문하세요... (예: 수강신청 일정, 컴구 시험 범위 등)"
             value={inputValue}

@@ -92,12 +92,15 @@ function Advisor() {
   const [askedQuestion, setAskedQuestion] = useState(EXAMPLE_QUESTIONS[0])
   const [isLoading, setIsLoading] = useState(false)
   const [isDemoMode, setIsDemoMode] = useState(true)
+  // 아직 한 번도 질문하지 않았으면 '서버 미연결'이 아니라 '예시 화면'으로 안내한다.
+  const [hasAsked, setHasAsked] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const handleAsk = async (target: string = question) => {
     const trimmed = target.trim()
     if (!trimmed || isLoading) return
 
+    setHasAsked(true)
     setIsLoading(true)
     setError(null)
     setAskedQuestion(trimmed)
@@ -148,7 +151,11 @@ function Advisor() {
         </div>
         <div className="advisor-header-right">
           <span className="advisor-demo-badge">
-            {isDemoMode ? '✨ 예시 응답 (서버 미연결)' : '⚡ 실시간 학생 질문 분석'}
+            {!isDemoMode
+              ? '⚡ 실시간 학생 질문 분석'
+              : hasAsked
+                ? '✨ 예시 응답 (서버 미연결)'
+                : '✨ 예시 화면 · 질문하면 실제 기록을 분석해요'}
           </span>
           <Link to="/chat" className="advisor-nav-btn">
             AI 튜터 채팅 →
@@ -214,7 +221,10 @@ function Advisor() {
               maxLength={1000}
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') handleAsk()
+                // 한글 입력 중 글자를 확정하는 Enter는 전송으로 처리하지 않는다.
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) {
+                  handleAsk()
+                }
               }}
             />
             <button
