@@ -56,8 +56,8 @@ Stage 2: nginx:1.27-alpine → dist/ 서빙 (포트 3000)
 four-leaf-frontend/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml            # PR/push 시 lint + build 검사
-│       └── trigger-cd.yml    # main push 시 ECR push → infra dispatch
+│       ├── ci.yml            # PR 시 lint + 타입 검사 + build
+│       └── trigger-cd.yml    # main push 시 CI 재실행 → ECR push → infra dispatch
 ├── src/
 │   ├── main.tsx              # React 진입점
 │   ├── App.tsx               # 소개 페이지 (/)
