@@ -292,7 +292,7 @@ function App() {
   │  `}<span className="accent">AWS EC2</span>{` (Ubuntu) · Docker Compose               │
   │                                                   │
   │  ┌───────────────────────────────────────────┐    │
-  │  │  `}<span className="blue">Nginx 1.27</span>{`  (리버스 프록시, HTTPS)         │    │
+  │  │  `}<span className="blue">Nginx 1.27</span>{`  (리버스 프록시)                │    │
   │  │   ├── /      → `}<span className="accent">Frontend</span>{` (React 19+Vite 8):3000 │    │
   │  │   ├── /api/  → `}<span className="yellow">Backend</span>{`  (Spring Boot 3) :8080 │    │
   │  │   └── /ai/   → `}<span className="blue">AI 서비스</span>{` (FastAPI)       :8000 │    │
