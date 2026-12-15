@@ -221,7 +221,10 @@ function Advisor() {
               maxLength={1000}
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') handleAsk()
+                // 한글 입력 중 글자를 확정하는 Enter는 전송으로 처리하지 않는다.
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) {
+                  handleAsk()
+                }
               }}
             />
             <button
