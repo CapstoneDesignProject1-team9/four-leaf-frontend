@@ -270,6 +270,8 @@ function Chat() {
           <textarea
             className="chat-input"
             placeholder="AI 튜터 네잎에게 질문하세요... (예: 수강신청 일정, 컴구 시험 범위 등)"
+            // 서버(백엔드·AI)가 받는 최대 길이와 같다.
+            maxLength={2000}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
