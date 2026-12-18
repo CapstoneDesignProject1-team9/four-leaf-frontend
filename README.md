@@ -6,11 +6,11 @@
 | 경로 | 화면 | 호출 API |
 |------|------|---------|
 | `/` | 프로젝트 소개 (구조·파이프라인·기술 스택) | 없음 |
-| `/chat` | AI 튜터 채팅. 답변 아래 참고 공지를 보여 주고, AI가 학기·분반을 되물으면 선택 버튼을 띄웁니다. 같은 `session_id`로 이어서 대화합니다. | `POST /api/v1/chat` |
+| `/chat` | AI 튜터 채팅. 답변 아래 참고 공지를 보여 주고, AI가 학기·분반을 되물으면 선택 버튼을 띄웁니다. 같은 `session_id`로 이어서 대화합니다. 답변은 생성되는 대로(NDJSON 스트림) 화면에 이어 붙습니다. | `POST /api/v1/chat/stream` |
 | `/advisor` | AI 어드바이저. 최근 N일 학생 질문을 묶어 요약·리포트·어려워하는 부분·퀴즈·시험문제를 만듭니다. | `POST /api/v1/advisor/ask` |
 | `/results` | 실험 결과. 사람 평가·Claude 채점·가설 검정·주제별 점수와 평가 실행 기록을 비교합니다. 데이터는 `src/data/results.json`이며 four-leaf-AI의 `python eval/tracking.py export`로 갱신합니다. | 없음 (정적 JSON) |
 
-두 API 모두 백엔드(Spring Boot)를 거쳐 AI 서버로 전달됩니다.
+채팅과 어드바이저 API는 백엔드(Spring Boot)를 거쳐 AI 서버로 전달됩니다. 채팅 화면은 열리자마자 LLM 서버(Modal)를 깨우려고 `GET /ai/api/v1/tutor/warmup`을 AI 서버로 직접 호출하며, 준비되면 확인을 멈춥니다.
 
 ---
 
@@ -33,7 +33,7 @@
 사용자 브라우저
       │
       ▼
-  Nginx (80/443)  ← four-leaf-infra가 관리
+  Nginx (80)  ← four-leaf-infra가 관리 (HTTPS는 아직 적용하지 않음)
    ├── /        → Frontend  (React SPA)   :3000
    ├── /api/    → Backend   (Spring Boot) :8080
    └── /ai/     → AI 튜터  (FastAPI)     :8000
@@ -56,15 +56,19 @@ Stage 2: nginx:1.27-alpine → dist/ 서빙 (포트 3000)
 four-leaf-frontend/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml            # PR/push 시 lint + build 검사
-│       └── trigger-cd.yml    # main push 시 ECR push → infra dispatch
+│       ├── ci.yml            # PR 시 lint + 타입 검사 + build
+│       └── trigger-cd.yml    # main push 시 CI 재실행 → ECR push → infra dispatch
 ├── src/
 │   ├── main.tsx              # React 진입점
 │   ├── App.tsx               # 소개 페이지 (/)
+│   ├── App.css, index.css    # 소개 페이지 스타일, 전역 디자인 토큰
+│   ├── data/
+│   │   └── results.json      # 실험 결과 데이터 (four-leaf-AI에서 내보냄)
 │   └── pages/
 │       ├── Chat.tsx          # 학생용 AI 튜터 채팅 (/chat)
 │       ├── Advisor.tsx       # 교수자용 AI 어드바이저 (/advisor)
-│       └── Results.tsx       # 실험 결과 (/results)
+│       ├── Results.tsx       # 실험 결과 (/results)
+│       └── *.css             # 각 화면의 스타일
 ├── Dockerfile                # 프로덕션 (nginx 서빙)
 ├── Dockerfile.dev            # 로컬 개발 (Vite dev server + HMR)
 ├── vite.config.ts            # Docker HMR 설정 포함
@@ -76,7 +80,7 @@ four-leaf-frontend/
 
 ## 🔄 CI/CD 파이프라인
 
-### CI (`ci.yml`) — PR + main push
+### CI (`ci.yml`) — main·develop 대상 PR
 
 ```
 npm ci
@@ -149,7 +153,7 @@ docker compose -f docker-compose.dev.yml up -d --build
 | `VITE_AI_BASE_URL` | `/ai` | AI 서비스 기본 경로 |
 
 > Vite 환경변수는 `VITE_` 접두사가 있어야 클라이언트에서 접근 가능합니다.
-> 현재 `src`에서는 위 변수를 사용하지 않으며, API 경로는 코드에 직접 지정되어 있습니다(`/api/v1/chat`, `/api/v1/advisor/ask`).
+> 현재 `src`에서는 위 변수를 사용하지 않으며, API 경로는 코드에 직접 지정되어 있습니다(`/api/v1/chat/stream`, `/api/v1/advisor/ask`, `/ai/api/v1/tutor/warmup`).
 
 ---
 
