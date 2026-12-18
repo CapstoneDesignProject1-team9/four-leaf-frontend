@@ -61,7 +61,11 @@ function Chat() {
   ])
   const [inputValue, setInputValue] = useState('')
   const [isTyping, setIsTyping] = useState(false)
-  const [sessionId] = useState(() => 'sess_' + Math.random().toString(36).substring(2, 11))
+  // 서버는 이 ID로 직전 질문(되묻기)을 찾으므로 추측하기 어려운 난수를 쓴다.
+  // randomUUID는 HTTPS에서만 되므로 HTTP에서도 되는 getRandomValues를 쓴다.
+  const [sessionId] = useState(
+    () => 'sess_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''),
+  )
   const chatEndRef = useRef<HTMLDivElement>(null)
   const isComposingRef = useRef(false)
   const inputRef = useRef<HTMLTextAreaElement>(null)
@@ -152,7 +156,14 @@ function Chat() {
           options: Array.isArray(event.options) && event.options.length > 0 ? event.options : undefined,
         })
       } else if (event.type === 'error') {
-        finish({ role: 'assistant', content: event.detail || '답변을 생성하지 못했습니다.' })
+        const detail = event.detail || '답변을 생성하지 못했습니다.'
+        if (started) {
+          // 답변 도중 실패하면 받은 부분은 남기고 끝에 안내만 붙인다.
+          finished = true
+          appendPiece(`\n\n(${detail})`)
+        } else {
+          finish({ role: 'assistant', content: detail })
+        }
       }
     }
 
