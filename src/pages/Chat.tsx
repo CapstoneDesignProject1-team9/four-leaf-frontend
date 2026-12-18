@@ -49,7 +49,11 @@ function Chat() {
   ])
   const [inputValue, setInputValue] = useState('')
   const [isTyping, setIsTyping] = useState(false)
-  const [sessionId] = useState(() => 'sess_' + Math.random().toString(36).substring(2, 11))
+  // 서버는 이 ID로 직전 질문(되묻기)을 찾으므로 추측하기 어려운 난수를 쓴다.
+  // randomUUID는 HTTPS에서만 되므로 HTTP에서도 되는 getRandomValues를 쓴다.
+  const [sessionId] = useState(
+    () => 'sess_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''),
+  )
   const chatEndRef = useRef<HTMLDivElement>(null)
   const isComposingRef = useRef(false)
   // LLM 서버(Modal)가 켜져 있는지. null = 아직 모름
