@@ -131,7 +131,14 @@ function Chat() {
           options: Array.isArray(event.options) && event.options.length > 0 ? event.options : undefined,
         })
       } else if (event.type === 'error') {
-        finish({ role: 'assistant', content: event.detail || '답변을 생성하지 못했습니다.' })
+        const detail = event.detail || '답변을 생성하지 못했습니다.'
+        if (started) {
+          // 답변 도중 실패하면 받은 부분은 남기고 끝에 안내만 붙인다.
+          finished = true
+          appendPiece(`\n\n(${detail})`)
+        } else {
+          finish({ role: 'assistant', content: detail })
+        }
       }
     }
 
