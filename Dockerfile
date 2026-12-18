@@ -35,6 +35,8 @@ RUN printf 'server {\n\
     index index.html;\n\
     location / {\n\
         try_files $uri $uri/ /index.html;\n\
+        # index.html은 늘 새로 확인해 배포 직후 옛 파일 이름을 가리키지 않게 한다.\n\
+        add_header Cache-Control "no-cache";\n\
     }\n\
     # 정적 파일 캐시\n\
     location ~* \\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {\n\

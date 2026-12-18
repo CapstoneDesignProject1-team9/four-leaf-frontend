@@ -11,6 +11,15 @@ const Chat = lazy(() => import('./pages/Chat.tsx'))
 const Advisor = lazy(() => import('./pages/Advisor.tsx'))
 const Results = lazy(() => import('./pages/Results.tsx'))
 
+// 페이지를 연 채로 새 버전이 배포되면 옛 화면 파일이 사라져 화면 이동이 실패한다.
+// 그때 한 번만 새로고침해 새 버전을 받는다(같은 세션에서 반복하지 않는다).
+window.addEventListener('vite:preloadError', (event) => {
+  if (sessionStorage.getItem('reloaded-for-new-build')) return
+  sessionStorage.setItem('reloaded-for-new-build', '1')
+  event.preventDefault()
+  window.location.reload()
+})
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
