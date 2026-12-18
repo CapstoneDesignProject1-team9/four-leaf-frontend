@@ -213,8 +213,10 @@ function Advisor() {
               value={question}
               maxLength={1000}
               onChange={(e) => setQuestion(e.target.value)}
+              aria-label="교수자 질문"
               onKeyDown={(e) => {
-                if (e.key === 'Enter') handleAsk()
+                // 한글 조합을 끝내는 Enter는 전송하지 않는다(마지막 글자가 빠진 채 보내진다).
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) handleAsk()
               }}
             />
             <button
