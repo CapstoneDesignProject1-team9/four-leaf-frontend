@@ -15,6 +15,29 @@ type ChatSourceReference = {
   content?: string
   source?: string
   category?: string | null
+  title?: string | null
+}
+
+const CATEGORY_LABEL: Record<string, string> = { notice: '공지', syllabus: '강의계획서' }
+
+// 제목이 있으면 제목을, 없으면 URL을 보여준다. 웹 주소면 새 탭으로 연다.
+function SourceTag({ source }: { source: ChatSourceReference }) {
+  const category = source.category ? `${CATEGORY_LABEL[source.category] ?? source.category} · ` : ''
+  // AI 서버는 URL이 없는 자료를 'unknown'으로 보낸다.
+  const url = source.source && source.source !== 'unknown' ? source.source : ''
+  const label = `${category}${source.title || url || '참고 문서'}`
+  if (!/^https?:\/\//.test(url)) {
+    return (
+      <span className="chat-source-tag" title={source.content}>
+        {label}
+      </span>
+    )
+  }
+  return (
+    <a className="chat-source-tag" href={url} target="_blank" rel="noopener noreferrer" title={source.content}>
+      {label}
+    </a>
+  )
 }
 
 // 답변에 섞여 오는 **굵게** 표시를 별표 대신 굵은 글씨로 보여 준다.
@@ -146,7 +169,9 @@ function Chat() {
         }),
       })
 
-      if (!response.ok || !response.body) {
+      // 오류 상태여도 백엔드는 안내 문구를 error 이벤트로 보내므로 본문을 읽는다.
+      // nginx 오류 페이지(HTML)처럼 이벤트가 아니면 JSON 해석이 실패해 아래 catch로 간다.
+      if (!response.body) {
         throw new Error('서버와 연결할 수 없습니다.')
       }
 
@@ -256,10 +281,7 @@ function Chat() {
                     <div className="chat-sources">
                       <span className="chat-sources-label">📎 참고 문서:</span>
                       {msg.sources.map((s, j) => (
-                        <span key={j} className="chat-source-tag" title={s.content}>
-                          {s.category && `${s.category} · `}
-                          {s.source || '참고 문서'}
-                        </span>
+                        <SourceTag key={j} source={s} />
                       ))}
                     </div>
                   )}
