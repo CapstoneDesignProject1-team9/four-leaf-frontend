@@ -220,6 +220,7 @@ function Advisor() {
               value={question}
               maxLength={1000}
               onChange={(e) => setQuestion(e.target.value)}
+              aria-label="교수자 질문"
               onKeyDown={(e) => {
                 // 한글 입력 중 글자를 확정하는 Enter는 전송으로 처리하지 않는다.
                 if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) {
