@@ -148,7 +148,9 @@ function Chat() {
         }),
       })
 
-      if (!response.ok || !response.body) {
+      // 오류 상태여도 백엔드는 안내 문구를 error 이벤트로 보내므로 본문을 읽는다.
+      // nginx 오류 페이지(HTML)처럼 이벤트가 아니면 JSON 해석이 실패해 아래 catch로 간다.
+      if (!response.body) {
         throw new Error('서버와 연결할 수 없습니다.')
       }
 
