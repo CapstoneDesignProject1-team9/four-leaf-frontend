@@ -6,6 +6,8 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
+  /* 휴대폰 브라우저는 주소창을 뺀 실제 보이는 높이(dvh)를 써야 입력창이 가려지지 않는다. */
+  height: 100dvh;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
   font-family: var(--font-family);
