@@ -44,7 +44,9 @@
   /* Pretendard는 라틴 글자가 Inter 기반이라 한글·영문이 한 글꼴로 자연스럽게 섞인다. */
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace;
+  /* 고정폭 글꼴에 한글이 없으면 Pretendard로 채운다(브라우저 기본 대체 글꼴은 자간이 어색하다). */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, Consolas,
+    'Pretendard Variable', Pretendard, monospace;
 
   --text-xs: 0.75rem;     /* 12px 캡션, 배지 */
   --text-sm: 0.8125rem;   /* 13px 보조 문구, 칩 */
