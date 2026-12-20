@@ -293,7 +293,9 @@ a.chat-source-tag:hover {
   padding: 0.25rem 0.5rem;
 }
 
-.chat-input:focus {
+.chat-input:focus,
+.chat-input:focus-visible {
+  /* 감싸는 상자(.chat-input-wrapper:focus-within)의 테두리가 포커스를 대신 보여 준다. */
   outline: none;
 }
 

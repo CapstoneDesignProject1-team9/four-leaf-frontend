@@ -1,0 +1,163 @@
+/* ================================================
+   Four-Leaf — Base
+   리셋, 한글 타이포그래피 기본값, 접근성, 유틸리티
+   ================================================ */
+
+/* ─── Reset ─── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: var(--font-size-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-normal);
+  overflow-x: hidden;
+  /* 한글은 어절 단위로 줄을 바꾼다. 공백 없이 긴 문자열(URL 등)만 강제로 끊는다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* 제목은 줄 길이를 고르게 맞추고 큰 글자에서만 자간을 살짝 좁힌다. */
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  letter-spacing: var(--tracking-tight);
+}
+
+/* 폼 요소는 브라우저 기본 글꼴 대신 본문 글꼴을 쓴다. */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity var(--duration) var(--ease);
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.3);
+  color: #fff;
+}
+
+/* ─── Accessibility ─── */
+/* 키보드(Tab)로 이동할 때만 현재 위치를 보여 준다. 마우스 클릭에는 나타나지 않는다. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 운영체제에서 '동작 줄이기'를 켠 사용자에게는 애니메이션과 부드러운 스크롤을 끈다. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Utility ─── */
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--content-narrow);
+}
+
+/* 랜딩·어드바이저 정리 단계에서 사용처와 함께 제거한다. */
+.text-gradient {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-secondary {
+  color: var(--fg-muted);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* 화면에는 안 보이지만 스크린 리더는 읽는다. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Scrollbar ─── */
+/* Firefox용. 상속되므로 html에만 지정한다. */
+html {
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
