@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import Logo from '../components/Logo.tsx'
 import SiteHeader from '../components/SiteHeader.tsx'
 import './Chat.css'
 
@@ -9,6 +10,8 @@ interface ChatMessage {
   sources?: ChatSourceReference[]
   // AI가 학기·분반을 되물을 때의 선택지. 누르면 그 값이 다음 질문으로 전송된다.
   options?: string[]
+  // 답변 대신 실패 안내를 담은 메시지. 화면에서 안내 상자로 구분해 보여 준다.
+  error?: boolean
 }
 
 type ChatSourceReference = {
@@ -20,22 +23,92 @@ type ChatSourceReference = {
 
 const CATEGORY_LABEL: Record<string, string> = { notice: '공지', syllabus: '강의계획서' }
 
+// 처음 화면의 추천 질문. 누르면 입력한 것처럼 바로 전송된다.
+// 한국 시간(Asia/Seoul) 기준 올해 연도. 사용자 기기의 시간대와 관계없이 같은 값을 낸다.
+function getKstYear(): number {
+  const year = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date())
+  return Number(year)
+}
+
+// 화면에 보이는 문장이 그대로 전송된다(question 하나만 사용).
+function buildSuggestions(year: number) {
+  return [
+    { topic: '졸업요건', question: `${year}학번 심컴 졸업학점은 몇 학점이야?` },
+    { topic: '학사일정', question: `${year}년 수강신청 일정 알려줘` },
+    { topic: '과목', question: '컴퓨터구조 시험 범위 알려줘' },
+    { topic: '장학', question: `${year}년 장학금 신청 방법 알려줘` },
+  ]
+}
+
+const INPUT_MAX = 2000 // 서버(백엔드·AI)가 받는 최대 길이와 같다.
+
+function DocIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5" />
+    </svg>
+  )
+}
+
+function ExternalIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  )
+}
+
+function SendIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  )
+}
+
+function AlertIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v5" />
+      <path d="M12 16h.01" />
+    </svg>
+  )
+}
+
 // 제목이 있으면 제목을, 없으면 URL을 보여준다. 웹 주소면 새 탭으로 연다.
 function SourceTag({ source }: { source: ChatSourceReference }) {
-  const category = source.category ? `${CATEGORY_LABEL[source.category] ?? source.category} · ` : ''
+  const category = source.category ? (CATEGORY_LABEL[source.category] ?? source.category) : ''
   // AI 서버는 URL이 없는 자료를 'unknown'으로 보낸다.
   const url = source.source && source.source !== 'unknown' ? source.source : ''
-  const label = `${category}${source.title || url || '참고 문서'}`
-  if (!/^https?:\/\//.test(url)) {
+  const title = source.title || url || '참고 문서'
+  const isLink = /^https?:\/\//.test(url)
+  const body = (
+    <>
+      <DocIcon />
+      {category && <span className="chat-source__category">{category}</span>}
+      <span className="chat-source__title">{title}</span>
+      {isLink && (
+        <>
+          <ExternalIcon />
+          <span className="sr-only">(새 탭에서 열림)</span>
+        </>
+      )}
+    </>
+  )
+  if (!isLink) {
     return (
-      <span className="chat-source-tag" title={source.content}>
-        {label}
+      <span className="chat-source" title={source.content}>
+        {body}
       </span>
     )
   }
   return (
-    <a className="chat-source-tag" href={url} target="_blank" rel="noopener noreferrer" title={source.content}>
-      {label}
+    <a className="chat-source chat-source--link" href={url} target="_blank" rel="noopener noreferrer" title={source.content}>
+      {body}
     </a>
   )
 }
@@ -50,6 +123,11 @@ function renderInline(text: string) {
       part
     ),
   )
+}
+
+// 빈 줄로 나뉜 덩어리를 문단으로 보여 준다. 문단 안의 한 줄 바꿈(목록 등)은 그대로 둔다.
+function renderParagraphs(text: string) {
+  return text.split(/\n{2,}/).map((paragraph, i) => <p key={i}>{renderInline(paragraph)}</p>)
 }
 
 function Chat() {
@@ -162,7 +240,7 @@ function Chat() {
           finished = true
           appendPiece(`\n\n(${detail})`)
         } else {
-          finish({ role: 'assistant', content: detail })
+          finish({ role: 'assistant', content: detail, error: true })
         }
       }
     }
@@ -211,6 +289,7 @@ function Chat() {
         const errorMsg: ChatMessage = {
           role: 'assistant',
           content: '죄송합니다. 오류가 발생하여 답변을 생성하지 못했습니다. (서버 연결을 확인해주세요)',
+          error: true,
         }
         setMessages((prev) => [...prev, errorMsg])
       }
@@ -230,6 +309,13 @@ function Chat() {
     }
   }
 
+  // 학생이 아직 아무것도 묻지 않았으면 인사말 대신 처음 화면(추천 질문)을 보여 준다.
+  const hasConversation = messages.some((msg) => msg.role === 'user')
+  const lastIndex = messages.length - 1
+  // 질문을 보냈지만 답변 첫 조각이 아직 오지 않은 동안
+  const waitingFirstPiece = isTyping && messages[lastIndex]?.role === 'user'
+  const nearLimit = inputValue.length >= INPUT_MAX * 0.9
+
   return (
     <div className="chat-container">
       {/* ─── Header ─── */}
@@ -237,70 +323,117 @@ function Chat() {
 
       {/* ─── Chat Body ─── */}
       <main className="chat-main">
-        <div className="chat-messages">
+        <div className={`chat-thread${hasConversation ? '' : ' chat-thread--welcome'}`}>
           {llmReady === false && (
-            <div className="chat-warmup" role="status">
+            <p className="chat-notice" role="status">
+              <span className="chat-notice__dot" aria-hidden="true" />
               AI 모델을 깨우는 중이에요. 준비되기 전에 질문하면 첫 답변이 1~2분 늦을 수 있어요.
-            </div>
+            </p>
           )}
-          {messages.map((msg, idx) => (
-            <div key={idx} className={`chat-msg chat-msg--${msg.role}`}>
-              {msg.role === 'assistant' && (
-                <div className="chat-avatar">🍀</div>
-              )}
-              <div className="chat-bubble-wrapper">
-                <div className="chat-bubble">
-                  <div className="chat-content">{renderInline(msg.content)}</div>
 
-                  {/* AI가 자동으로 과목 질문을 감지했을 때 표시되는 스마트 뱃지 */}
-                  {msg.detectedCourse && (
-                    <div className="chat-detected-badge">
-                      <span className="chat-detected-label">📚 관련 과목:</span>
-                      <span className="chat-detected-name">{msg.detectedCourse}</span>
-                    </div>
-                  )}
+          {!hasConversation ? (
+            <section className="chat-welcome" aria-labelledby="chat-welcome-title">
+              <span className="chat-welcome__mark" aria-hidden="true">
+                <Logo size={26} />
+              </span>
+              <h1 id="chat-welcome-title" className="chat-welcome__title">
+                네잎 AI 튜터
+              </h1>
+              <p className="chat-welcome__text">{messages[0]?.content}</p>
 
-                  {/* 마지막 답변의 선택지만 누를 수 있다. */}
-                  {msg.options && idx === messages.length - 1 && (
-                    <div className="chat-options">
-                      {msg.options.map((option) => (
-                        <button
-                          key={option}
-                          type="button"
-                          className="chat-option-btn"
-                          onClick={() => handleSend(option)}
-                          disabled={isTyping}
-                        >
-                          {option}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {msg.sources && msg.sources.length > 0 && (
-                    <div className="chat-sources">
-                      <span className="chat-sources-label">📎 참고 문서:</span>
-                      {msg.sources.map((s, j) => (
-                        <SourceTag key={j} source={s} />
-                      ))}
-                    </div>
-                  )}
+              <ul className="chat-suggestions" aria-label="추천 질문">
+                {buildSuggestions(getKstYear()).map((item) => (
+                  <li key={item.question}>
+                    <button
+                      type="button"
+                      className="chat-suggestion"
+                      onClick={() => handleSend(item.question)}
+                      disabled={isTyping}
+                    >
+                      <span className="chat-suggestion__topic">{item.topic}</span>
+                      <span className="chat-suggestion__question">{item.question}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            messages.map((msg, idx) =>
+              msg.role === 'user' ? (
+                <div key={idx} className="chat-msg chat-msg--user">
+                  <p className="chat-user-text">{renderInline(msg.content)}</p>
                 </div>
-              </div>
-            </div>
-          ))}
+              ) : (
+                <div key={idx} className="chat-msg chat-msg--assistant">
+                  <span className="chat-avatar" aria-hidden="true">
+                    <Logo size={14} />
+                  </span>
+                  <div className="chat-answer">
+                    {msg.error ? (
+                      <div className="chat-error" role="alert">
+                        <AlertIcon />
+                        <p>{msg.content}</p>
+                      </div>
+                    ) : (
+                      <div className={`chat-answer__body${isTyping && idx === lastIndex ? ' is-streaming' : ''}`}>
+                        {renderParagraphs(msg.content)}
+                      </div>
+                    )}
 
-          {/* 첫 조각이 오면 말풍선이 생기므로 그 전까지만 점 세 개를 보여준다. */}
-          {isTyping && messages[messages.length - 1]?.role === 'user' && (
-            <div className="chat-msg chat-msg--assistant">
-              <div className="chat-avatar">🍀</div>
-              <div className="chat-bubble-wrapper">
-                <div className="chat-bubble chat-bubble--typing">
-                  <span className="chat-typing-dot" />
-                  <span className="chat-typing-dot" />
-                  <span className="chat-typing-dot" />
+                    {/* AI가 질문에서 과목을 알아챘을 때 */}
+                    {msg.detectedCourse && (
+                      <span className="ui-badge ui-badge--accent chat-course">관련 과목 · {msg.detectedCourse}</span>
+                    )}
+
+                    {/* 마지막 답변의 선택지만 누를 수 있다. */}
+                    {msg.options && idx === lastIndex && (
+                      <div className="chat-options" role="group" aria-label="답변 선택지">
+                        {msg.options.map((option) => (
+                          <button
+                            key={option}
+                            type="button"
+                            className="ui-chip"
+                            onClick={() => handleSend(option)}
+                            disabled={isTyping}
+                          >
+                            {option}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {msg.sources && msg.sources.length > 0 && (
+                      <div className="chat-sources">
+                        <p className="chat-sources__label">참고 문서 {msg.sources.length}</p>
+                        <ul className="chat-sources__list">
+                          {msg.sources.map((s, j) => (
+                            <li key={j}>
+                              <SourceTag source={s} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
+              ),
+            )
+          )}
+
+          {/* 첫 조각이 오면 답변이 생기므로 그 전까지만 준비 중 표시를 보여 준다. */}
+          {waitingFirstPiece && (
+            <div className="chat-msg chat-msg--assistant" role="status">
+              <span className="chat-avatar" aria-hidden="true">
+                <Logo size={14} />
+              </span>
+              <p className="chat-thinking">
+                <span className="chat-thinking__dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                관련 공지를 찾고 답변을 준비하고 있어요
+              </p>
             </div>
           )}
           <div ref={chatEndRef} />
@@ -309,14 +442,13 @@ function Chat() {
 
       {/* ─── Input Area ─── */}
       <footer className="chat-footer">
-        <div className="chat-input-wrapper">
+        <div className="chat-composer">
           <textarea
             ref={inputRef}
             aria-label="AI 튜터에게 보낼 질문"
             className="chat-input"
-            placeholder="AI 튜터 네잎에게 질문하세요... (예: 수강신청 일정, 컴구 시험 범위 등)"
-            // 서버(백엔드·AI)가 받는 최대 길이와 같다.
-            maxLength={2000}
+            placeholder="궁금한 학사 내용을 물어보세요"
+            maxLength={INPUT_MAX}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -325,20 +457,24 @@ function Chat() {
             rows={1}
           />
           <button
-            className="chat-send-btn"
+            type="button"
+            className="ui-btn ui-btn--primary ui-btn--icon chat-send"
             onClick={() => handleSend()}
             disabled={!inputValue.trim() || isTyping}
-            aria-label="메시지 전송"
+            aria-busy={isTyping}
+            aria-label={isTyping ? '답변을 생성하는 중' : '메시지 전송'}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
+            {isTyping ? <span className="chat-send__spinner" aria-hidden="true" /> : <SendIcon />}
           </button>
         </div>
-        <p className="chat-disclaimer">
-          네잎은 학과 공지를 바탕으로 답하지만 틀릴 수 있어요. 중요한 내용은 원문 공지나 학과 사무실에서 꼭 확인하세요.
-        </p>
+        <div className="chat-footer__meta">
+          <p>네잎은 학과 공지를 바탕으로 답하지만 틀릴 수 있어요. 중요한 내용은 원문 공지나 학과 사무실에서 꼭 확인하세요.</p>
+          {nearLimit && (
+            <span className="chat-count" aria-live="polite">
+              {inputValue.length}/{INPUT_MAX}
+            </span>
+          )}
+        </div>
       </footer>
     </div>
   )
