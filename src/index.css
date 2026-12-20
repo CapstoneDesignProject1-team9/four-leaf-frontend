@@ -2,7 +2,9 @@
    Four-Leaf — Global styles entry
    tokens: 색·글꼴·간격·모양 변수
    base:   리셋, 한글 타이포그래피, 접근성, 유틸리티
+   components: 버튼·카드·배지·칩·입력창·제목·코드 블록 (ui-*)
    ================================================ */
 
 @import './styles/tokens.css';
 @import './styles/base.css';
+@import './styles/components.css';
