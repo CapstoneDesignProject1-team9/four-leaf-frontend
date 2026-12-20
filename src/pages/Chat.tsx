@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import SiteHeader from '../components/SiteHeader.tsx'
 import './Chat.css'
 
 interface ChatMessage {
@@ -233,18 +233,7 @@ function Chat() {
   return (
     <div className="chat-container">
       {/* ─── Header ─── */}
-      <header className="chat-header">
-        <Link to="/" className="chat-logo">
-          <span className="chat-logo-icon">🍀</span>
-          Four-Leaf
-        </Link>
-        <div className="chat-header-title">
-          Chat with 네잎
-        </div>
-        <div className="chat-header-model">
-          Llama 3.1 8B
-        </div>
-      </header>
+      <SiteHeader actions={<span className="ui-badge">Llama 3.1 8B</span>} />
 
       {/* ─── Chat Body ─── */}
       <main className="chat-main">

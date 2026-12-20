@@ -10,85 +10,6 @@
   flex-direction: column;
 }
 
-/* ─── Header ─── */
-.advisor-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 2rem;
-  background: var(--color-bg-elevated);
-  border-bottom: 1px solid var(--color-border);
-  height: 60px;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-.advisor-header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.advisor-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.advisor-logo-icon {
-  font-size: 1.25rem;
-}
-
-.advisor-header-divider {
-  color: var(--color-text-tertiary);
-  font-weight: 300;
-}
-
-.advisor-header-title {
-  font-weight: 600;
-  font-size: 0.9375rem;
-  color: var(--color-text-secondary);
-}
-
-.advisor-header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.advisor-model-badge,
-.advisor-demo-badge {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-accent);
-  background: var(--color-accent-dim);
-  padding: 4px 10px;
-  border-radius: 980px;
-  border: 1px solid rgba(48, 209, 88, 0.2);
-}
-
-.advisor-nav-btn {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-text-primary);
-  background: var(--color-bg-card);
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  text-decoration: none;
-  transition: all var(--transition-fast);
-}
-
-.advisor-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--color-accent);
-}
-
 /* ─── Main Content ─── */
 .advisor-main {
   flex: 1;
@@ -440,9 +361,6 @@
   }
   .advisor-input-group {
     flex-direction: column;
-  }
-  .advisor-header {
-    padding: 0.75rem 1rem;
   }
 }
 

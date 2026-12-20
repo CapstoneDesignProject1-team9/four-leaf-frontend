@@ -1,6 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import SiteHeader from './components/SiteHeader.tsx'
 import './App.css'
+
+const LANDING_SECTIONS = [
+  { href: '#features', label: '기능' },
+  { href: '#pipeline', label: '파이프라인' },
+  { href: '#architecture', label: '아키텍처' },
+  { href: '#get-started', label: '시작하기' },
+]
 
 function App() {
   const revealRefs = useRef<HTMLElement[]>([])
@@ -33,31 +41,20 @@ function App() {
   return (
     <>
       {/* ─── Navigation ─── */}
-      <nav className="nav" id="nav">
-        <div className="nav__inner">
-          <div className="nav__logo">
-            <span className="nav__logo-icon">🍀</span>
-            Four-Leaf
-          </div>
-          <ul className="nav__links">
-            <li><a href="#features">기능</a></li>
-            <li><a href="#pipeline">파이프라인</a></li>
-            <li><a href="#architecture">아키텍처</a></li>
-            <li><a href="#get-started">시작하기</a></li>
-            <li><Link to="/chat">AI 튜터</Link></li>
-            <li><Link to="/advisor">AI 어드바이저</Link></li>
-            <li><Link to="/results">실험 결과</Link></li>
-          </ul>
+      <SiteHeader
+        overlay
+        sections={LANDING_SECTIONS}
+        actions={
           <a
-            className="nav__cta"
+            className="ui-btn ui-btn--secondary ui-btn--sm"
             href="https://github.com/CapstoneDesignProject1-team9"
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub ↗
           </a>
-        </div>
-      </nav>
+        }
+      />
 
       {/* ─── Hero ─── */}
       <section className="hero" id="hero">

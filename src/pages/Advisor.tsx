@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import SiteHeader from '../components/SiteHeader.tsx'
 import './Advisor.css'
 
 interface QuestionGroup {
@@ -140,28 +140,21 @@ function Advisor() {
   return (
     <div className="advisor-container">
       {/* ─── Header ─── */}
-      <header className="advisor-header">
-        <div className="advisor-header-left">
-          <Link to="/" className="advisor-logo">
-            <span className="advisor-logo-icon">🍀</span>
-            Four-Leaf
-          </Link>
-          <span className="advisor-header-divider">/</span>
-          <span className="advisor-header-title">AI 어드바이저 (교수자용 대시보드)</span>
-        </div>
-        <div className="advisor-header-right">
-          <span className="advisor-demo-badge">
+      {/* 실시간이면 초록, 서버 미연결이면 주황, 처음 예시 화면이면 회색 */}
+      <SiteHeader
+        actions={
+          <span
+            className={`ui-badge${!isDemoMode ? ' ui-badge--accent' : hasAsked ? ' ui-badge--warning' : ''}`}
+          >
+            <span className="ui-badge__dot" />
             {!isDemoMode
-              ? '⚡ 실시간 학생 질문 분석'
+              ? '실시간 학생 질문 분석'
               : hasAsked
-                ? '✨ 예시 응답 (서버 미연결)'
-                : '✨ 예시 화면 · 질문하면 실제 기록을 분석해요'}
+                ? '예시 응답 (서버 미연결)'
+                : '예시 화면 · 질문하면 실제 기록을 분석해요'}
           </span>
-          <Link to="/chat" className="advisor-nav-btn">
-            AI 튜터 채팅 →
-          </Link>
-        </div>
-      </header>
+        }
+      />
 
       {/* ─── Main Content ─── */}
       <main className="advisor-main">

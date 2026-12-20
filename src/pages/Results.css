@@ -10,48 +10,6 @@
   color: var(--color-text-primary);
 }
 
-.rs-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 2rem;
-  height: 60px;
-  background: var(--color-bg-elevated);
-  border-bottom: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-.rs-logo {
-  display: flex;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.rs-header-title {
-  color: var(--color-text-secondary);
-  font-weight: 600;
-}
-
-.rs-nav {
-  margin-left: auto;
-  display: flex;
-  gap: 1.25rem;
-}
-
-.rs-nav a {
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-.rs-nav a:hover {
-  color: var(--color-text-primary);
-}
-
 .rs-main {
   max-width: 1120px;
   margin: 0 auto;

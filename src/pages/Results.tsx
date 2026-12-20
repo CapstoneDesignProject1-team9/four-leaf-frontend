@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import SiteHeader from '../components/SiteHeader.tsx'
 import results from '../data/results.json'
 import './Results.css'
 
@@ -157,16 +157,7 @@ function Results() {
 
   return (
     <div className="rs-container">
-      <header className="rs-header">
-        <Link to="/" className="rs-logo">
-          <span>🍀</span> Four-Leaf
-        </Link>
-        <span className="rs-header-title">실험 결과</span>
-        <nav className="rs-nav">
-          <Link to="/chat">AI 튜터</Link>
-          <Link to="/advisor">AI 어드바이저</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main className="rs-main">
         <section className="rs-hero">
