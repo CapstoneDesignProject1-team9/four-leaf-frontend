@@ -1,0 +1,211 @@
+/* ================================================
+   Site header — 모든 화면 공통 상단 바
+   높이 --header-h(56px). 스크롤하면 본문이 비쳐 보이는 반투명 배경.
+   960px 아래에서는 메뉴를 접고 햄버거 버튼으로 연다.
+   ================================================ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0; /* 채팅 화면처럼 세로 flex 안에 있어도 줄어들지 않게 */
+  height: var(--header-h);
+  background: rgba(10, 10, 11, 0.8);
+  backdrop-filter: saturate(150%) blur(12px);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header--overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ─── Brand ─── */
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  color: var(--fg);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.site-header__brand:hover {
+  opacity: 1;
+}
+
+.site-header__logo {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* 좁은 화면에서만 보이는 현재 화면 이름 */
+.site-header__current {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-header__current::before {
+  content: '/';
+  color: var(--fg-subtle);
+  font-weight: var(--weight-regular);
+}
+
+/* ─── Desktop navigation ─── */
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.site-header__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.site-header__divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 var(--space-2);
+  background: var(--border-strong);
+}
+
+.site-header__link {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.site-header__link:hover {
+  opacity: 1;
+  color: var(--fg);
+}
+
+/* 현재 화면: 글자를 밝히고 옅은 배경을 깐다. */
+.site-header__link[aria-current='page'] {
+  color: var(--fg);
+  background: var(--bg-muted);
+}
+
+/* ─── Actions (오른쪽) ─── */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.site-header__menu-button {
+  display: none;
+  margin-left: auto;
+  margin-right: calc(var(--space-2) * -1); /* 아이콘 글자선을 오른쪽 여백에 맞춘다 */
+}
+
+/* ─── Mobile panel ─── */
+.site-header__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  padding: var(--space-2) var(--gutter) var(--space-4);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header__panel-group {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header__panel-group + .site-header__panel-group {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.site-header__panel-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* 손가락으로 누르기 좋은 높이 */
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--fg-muted);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+
+.site-header__panel-link:hover {
+  opacity: 1;
+  color: var(--fg);
+  background: var(--bg-hover);
+}
+
+.site-header__panel-link[aria-current='page'] {
+  color: var(--fg);
+  background: var(--bg-muted);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* 넓은 화면으로 돌아오면 열려 있던 패널을 숨긴다. */
+@media (min-width: 961px) {
+  .site-header__panel {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-header__inner {
+    gap: var(--space-3);
+  }
+
+  .site-header__nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .site-header__current {
+    display: inline-flex;
+  }
+
+  .site-header__menu-button {
+    display: inline-flex;
+  }
+}

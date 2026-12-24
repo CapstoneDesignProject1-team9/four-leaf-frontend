@@ -1,0 +1,155 @@
+/* ================================================
+   Four-Leaf — Design Tokens
+   다크 모드 전용. 중립 회색 위에 초록 한 가지만 포인트로 쓴다.
+   새 코드는 아래 "Core" 토큰을 쓰고, "Legacy" 별칭은 각 화면을
+   정리하면서 걷어 낸다(마지막 단계에서 삭제).
+   ================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* ─── Core: Color ─── */
+  /* 배경: 단계가 올라갈수록 밝다. 위계는 그림자 대신 배경 단계와 1px 테두리로 만든다. */
+  --bg: #0a0a0b;
+  --bg-subtle: #111113;   /* 헤더, 입력 영역, 큰 패널 */
+  --bg-muted: #18181b;    /* 카드 안의 항목, 입력창 */
+  --bg-hover: #1f1f23;
+  --bg-overlay: rgba(255, 255, 255, 0.03);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-hover: rgba(255, 255, 255, 0.22);
+
+  /* 글자: 세 단계 모두 --bg 위에서 WCAG AA(4.5:1) 이상 */
+  --fg: #ededef;          /* 제목, 본문 */
+  --fg-muted: #a1a1aa;    /* 설명, 보조 문구 (약 7.8:1) */
+  --fg-subtle: #8b8b93;   /* 캡션, placeholder (약 5.8:1) */
+
+  /* 포인트 그린: 기본 버튼, 활성 상태, 포커스, 핵심 수치에만 쓴다 */
+  --accent-rgb: 74, 222, 128;
+  --accent: #4ade80;
+  --accent-hover: #86efac;
+  --accent-active: #22c55e;
+  --accent-fg: #052e16;   /* 초록 배경 위 글자 */
+  --accent-subtle: rgba(var(--accent-rgb), 0.1);
+  --accent-border: rgba(var(--accent-rgb), 0.3);
+
+  /* 상태 */
+  --warning: #f5a524;
+  --warning-subtle: rgba(245, 165, 36, 0.1);
+  --danger: #f87171;
+  --danger-subtle: rgba(248, 113, 113, 0.1);
+
+  /* ─── Core: Typography ─── */
+  /* Pretendard는 라틴 글자가 Inter 기반이라 한글·영문이 한 글꼴로 자연스럽게 섞인다. */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif;
+  /* 고정폭 글꼴에 한글이 없으면 Pretendard로 채운다(브라우저 기본 대체 글꼴은 자간이 어색하다). */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, Consolas,
+    'Pretendard Variable', Pretendard, monospace;
+
+  --text-xs: 0.75rem;     /* 12px 캡션, 배지 */
+  --text-sm: 0.8125rem;   /* 13px 보조 문구, 칩 */
+  --text-base: 0.9375rem; /* 15px 앱 화면 본문 */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px 카드 제목 */
+  --text-xl: 1.375rem;    /* 22px 섹션 소제목 */
+  --text-2xl: 1.75rem;    /* 28px 페이지 제목 */
+  --text-3xl: clamp(2rem, 4.5vw, 2.5rem);     /* 섹션 제목 */
+  --text-display: clamp(2.5rem, 7vw, 3.5rem); /* 랜딩 히어로 */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.3;   /* 큰 제목 (한글은 1.2 아래로 내리면 받침이 겹쳐 보인다) */
+  --leading-snug: 1.5;    /* UI 문구, 짧은 설명 */
+  --leading-body: 1.7;    /* 한글 본문 */
+
+  --tracking-tight: -0.02em; /* 큰 제목에만 */
+  --tracking-normal: 0;      /* 한글 본문은 자간을 줄이지 않는다 */
+  --tracking-wide: 0.06em;   /* 영문 대문자 eyebrow */
+
+  /* ─── Core: Space (4px 단위) ─── */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  /* ─── Core: Shape / Elevation / Motion ─── */
+  --radius-sm: 6px;    /* 칩 안 태그, 코드 */
+  --radius-md: 8px;    /* 버튼, 입력창, 작은 카드 */
+  --radius-lg: 12px;   /* 카드, 패널 */
+  --radius-xl: 16px;   /* 큰 패널 */
+  --radius-full: 999px;
+
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.4); /* 툴팁·팝오버 전용 */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  --duration-fast: 120ms;
+  --duration: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ─── Core: Layout ─── */
+  --header-h: 56px;
+  --content-max: 1120px;
+  --content-narrow: 820px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* ─── Legacy aliases ───
+     기존 CSS가 쓰는 이름. 값은 새 토큰을 가리키도록 바꿨고,
+     화면별 정리 단계에서 사용처를 옮긴 뒤 삭제한다. */
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-subtle);
+  --color-bg-card: var(--bg-muted);
+  --color-bg-card-hover: var(--bg-hover);
+  --color-surface: var(--bg-overlay);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-strong);
+
+  --color-text-primary: var(--fg);
+  --color-text-secondary: var(--fg-muted);
+  --color-text-tertiary: var(--fg-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-hover);
+  --color-accent-dim: var(--accent-subtle);
+  /* 그라데이션은 랜딩·어드바이저 정리 단계에서 사용처와 함께 제거한다. */
+  --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #00c7be 50%, #5ac8fa 100%);
+  --gradient-hero: linear-gradient(180deg,
+    rgba(var(--accent-rgb), 0.15) 0%,
+    rgba(var(--accent-rgb), 0.03) 40%,
+    transparent 70%);
+
+  --font-family: var(--font-sans);
+  --font-size-hero: clamp(3rem, 8vw, 6rem);
+  --font-size-section: clamp(2rem, 5vw, 3.5rem);
+  --font-size-subtitle: clamp(1.1rem, 2.5vw, 1.5rem);
+  --font-size-body: 1.0625rem;
+  --font-size-small: 0.875rem;
+  --font-size-code: var(--text-sm);
+
+  --line-height-tight: 1.2;
+  --line-height-normal: var(--leading-body);
+  --letter-spacing-tight: var(--tracking-tight);
+  --letter-spacing-normal: var(--tracking-normal);
+
+  --spacing-section: clamp(6rem, 12vh, 10rem);
+  --spacing-block: clamp(3rem, 6vh, 5rem);
+  --max-width: var(--content-max);
+  --max-width-narrow: var(--content-narrow);
+
+  --shadow-card: 0 2px 20px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 60px rgba(var(--accent-rgb), 0.08);
+  --transition-fast: var(--duration) var(--ease);
+  --transition-smooth: 0.3s var(--ease);
+}

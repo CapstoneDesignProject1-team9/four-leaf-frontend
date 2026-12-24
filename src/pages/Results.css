@@ -1,204 +1,336 @@
-/* 실험 결과 페이지. 조건 색은 색약 검사를 통과한 순서(dataviz 기본 팔레트, 어두운 배경용). */
+/* ================================================
+   Four-Leaf — 실험 결과 (평가 데이터 대시보드)
+   조건 색은 색약 검사를 통과한 순서(dataviz 기본 팔레트, 어두운 배경용).
+   색만으로 구분하지 않도록 막대·표에는 항상 조건 이름을 같이 쓴다.
+   ================================================ */
+
 .rs-container {
   --series-1: #338ced;
   --series-2: #e76624;
   --series-3: #00a888;
   --series-4: #d28e05;
-  --heat: 51, 140, 237; /* series-1과 같은 파랑, 진하기로 크기를 나타냄 */
   min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text-primary);
-}
-
-.rs-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 2rem;
-  height: 60px;
-  background: var(--color-bg-elevated);
-  border-bottom: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-.rs-logo {
-  display: flex;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.rs-header-title {
-  color: var(--color-text-secondary);
-  font-weight: 600;
-}
-
-.rs-nav {
-  margin-left: auto;
-  display: flex;
-  gap: 1.25rem;
-}
-
-.rs-nav a {
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-.rs-nav a:hover {
-  color: var(--color-text-primary);
+  background: var(--bg);
+  color: var(--fg);
 }
 
 .rs-main {
-  max-width: 1120px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
+  padding: var(--space-8) var(--gutter) var(--space-16);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.rs-eyebrow {
-  color: var(--color-accent);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-}
-
-.rs-hero h1 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  margin-bottom: 0.75rem;
-}
-
-.rs-sub,
-.rs-note {
-  color: var(--color-text-secondary);
-  line-height: 1.6;
+  gap: var(--space-10);
 }
 
 .rs-note {
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--fg-muted);
 }
 
+.rs-note code,
+.rs-table code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--fg);
+}
+
+/* ─── Heading ─── */
+.rs-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rs-head .ui-eyebrow {
+  margin-bottom: 0;
+}
+
+.rs-head h1 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.rs-head__desc {
+  max-width: 760px;
+  font-size: var(--text-base);
+  color: var(--fg-muted);
+}
+
+/* 평가 조건: 라벨-값 한 줄 */
+.rs-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-8);
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.rs-conditions > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rs-conditions dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-subtle);
+}
+
+.rs-conditions dd {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--fg);
+}
+
+.rs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  list-style: none;
+}
+
+.rs-legend li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rs-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-2);
+  border-radius: 3px;
+  flex-shrink: 0;
+  vertical-align: -1px;
+}
+
+/* ─── Key results: 1px 선으로 나눈 한 줄 ─── */
 .rs-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.rs-tile,
-.rs-card {
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--border);
 }
 
 .rs-tile {
-  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--bg-subtle);
 }
 
-.rs-tile-label,
-.rs-tile-note {
-  color: var(--color-text-secondary);
-  font-size: 0.8rem;
+.rs-tile dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-subtle);
 }
 
-.rs-tile-value {
-  font-size: 1.75rem;
-  font-weight: 800;
+.rs-tile__scope {
+  font-weight: var(--weight-regular);
+}
+
+.rs-tile__scope::before {
+  content: '· ';
+}
+
+.rs-tile__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
 }
 
-.rs-card {
-  padding: 1.5rem;
+.rs-tile__value strong {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--fg);
 }
 
-.rs-card h2 {
-  font-size: 1.25rem;
-  margin-bottom: 0.75rem;
+.rs-tile__arrow {
+  font-size: var(--text-md);
+  color: var(--fg-subtle);
 }
 
-.rs-card h3 {
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
-  font-weight: 600;
-  margin: 1rem 0 0.75rem;
-}
-
-.rs-card-head {
+.rs-tile .rs-tile__note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--fg-subtle);
 }
 
-.rs-filter {
-  display: flex;
-  gap: 0.5rem;
+/* 좋은 방향: ↑ 높을수록 / ↓ 낮을수록 */
+.rs-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--fg-subtle);
+  white-space: nowrap;
 }
 
-.rs-filter button {
-  background: transparent;
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border-hover);
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
-  cursor: pointer;
+.rs-direction > span {
+  font-weight: var(--weight-bold);
+  color: var(--accent);
 }
 
-.rs-filter button.active {
-  color: var(--color-text-primary);
-  border-color: var(--color-accent);
-  background: var(--color-accent-dim);
-}
-
-.rs-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 1.5rem;
-}
-
-/* 가로 막대: 막대 사이 간격, 끝 4px 둥글게, 값은 막대 옆에 글자색으로 */
-.rs-bars {
+/* ─── Sections ─── */
+.rs-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+
+.rs-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+
+.rs-section__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 760px;
+}
+
+.rs-section__titles h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+/* 평가 범위 필터 */
+.rs-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.rs-filter__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-subtle);
+}
+
+.rs-filter__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 차트·표를 담는 한 겹짜리 상자(안에 상자를 또 두지 않는다) */
+.rs-panel {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+}
+
+.rs-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.rs-panel__head h3 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: 0;
+}
+
+.rs-panel__meta {
+  font-size: var(--text-xs);
+  color: var(--fg-subtle);
+}
+
+.rs-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Claude: 종합 막대(좁게) + 지표 표(넓게) */
+.rs-charts--claude {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+}
+
+/* ─── 가로 막대: 모든 차트에서 같은 두께·간격 ─── */
+.rs-bars {
+  --bar-label: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rs-bars--compact {
+  --bar-label: 148px;
 }
 
 .rs-bar-row {
   display: grid;
-  grid-template-columns: 170px 1fr 64px;
+  grid-template-columns: var(--bar-label) minmax(0, 1fr) 60px;
   align-items: center;
-  gap: 0.75rem;
-  padding: 4px 0;
-  border-radius: 6px;
+  gap: var(--space-3);
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  margin: 0 calc(var(--space-2) * -1);
+  border-radius: var(--radius-sm);
 }
 
 .rs-bar-row:hover {
-  background: var(--color-surface);
+  background: var(--bg-hover);
 }
 
 .rs-bar-label {
-  font-size: 0.85rem;
   display: flex;
   align-items: center;
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--fg-muted);
 }
 
 .rs-bar-track {
-  height: 14px;
-  background: rgba(255, 255, 255, 0.04);
+  height: 12px;
   border-radius: 0 4px 4px 0;
+  background: var(--bg-muted);
 }
 
 .rs-bar-fill {
@@ -209,118 +341,371 @@
 
 .rs-bar-value {
   text-align: right;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
+  color: var(--fg);
 }
 
-.rs-swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  margin-right: 8px;
-  flex-shrink: 0;
-}
-
+/* ─── Tables ─── */
 .rs-table-wrap {
+  /* 표 안의 sr-only(절대 위치) 글자가 스크롤 상자 밖으로 새어 페이지 가로 스크롤을 만들지 않도록 */
+  position: relative;
   overflow-x: auto;
-  margin-top: 1rem;
+  overscroll-behavior-x: contain;
+  margin: 0 calc(var(--space-5) * -1);
+  padding: 0 var(--space-5);
 }
 
 .rs-table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
-}
-
-.rs-table caption {
-  text-align: left;
-  color: var(--color-text-secondary);
-  font-weight: 600;
-  padding-bottom: 0.5rem;
 }
 
 .rs-table th,
 .rs-table td {
-  padding: 0.55rem 0.65rem;
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
   text-align: right;
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 .rs-table th:first-child,
 .rs-table td:first-child {
+  padding-left: 0;
+}
+
+.rs-table th:last-child,
+.rs-table td:last-child {
+  padding-right: 0;
+}
+
+.rs-table thead th {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  color: var(--fg-subtle);
+  border-bottom-color: var(--border-strong);
+}
+
+/* 행 머리(조건·지표·비교 이름): 왼쪽 정렬, 모바일 가로 스크롤 때 고정 */
+.rs-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  background: var(--bg-subtle);
+}
+
+.rs-table tbody th {
+  font-weight: var(--weight-medium);
+  color: var(--fg);
+}
+
+.rs-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.rs-table tbody tr:hover > * {
+  background: var(--bg-muted);
+}
+
+.rs-table td {
+  color: var(--fg);
+}
+
+.rs-best {
+  font-weight: var(--weight-bold);
+  color: var(--accent) !important;
+}
+
+.rs-best-key {
+  font-weight: var(--weight-bold);
+  color: var(--accent);
+}
+
+.rs-metric-dir {
+  margin-left: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--fg-subtle);
+}
+
+/* 가설 검정: 두 번째 머리 줄의 첫 칸('차이')은 숫자 열이므로 행 머리 규칙에서 뺀다. */
+.rs-table__group + tr > th:first-child {
+  position: static;
+  padding-left: var(--space-3);
+  text-align: right;
+  background: none;
+}
+
+.rs-table__group th {
+  border-bottom-color: var(--border) !important;
+}
+
+.rs-table--tests thead tr:first-child th[scope='colgroup'] {
+  text-align: center;
+  color: var(--fg-muted);
+}
+
+.rs-table--tests thead th[rowspan] {
+  vertical-align: bottom;
+}
+
+.rs-group-end {
+  border-right: 1px solid var(--border);
+}
+
+.rs-strong {
+  font-weight: var(--weight-semibold);
+}
+
+.rs-table .rs-muted {
+  color: var(--fg-subtle);
+}
+
+.rs-sig {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.rs-sig--yes {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.rs-sig--no,
+.rs-sig--na {
+  border: 1px solid var(--border);
+  color: var(--fg-subtle);
+}
+
+/* 95% 신뢰구간 그림 */
+.rs-ci-col {
+  width: 160px;
+  min-width: 120px;
+}
+
+.rs-ci {
+  position: relative;
+  display: block;
+  height: 16px;
+}
+
+.rs-ci__zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-hover);
+}
+
+.rs-ci__range {
+  position: absolute;
+  top: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--fg-subtle);
+}
+
+.rs-ci__dot {
+  position: absolute;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--fg-subtle);
+}
+
+.rs-ci.is-sig .rs-ci__range,
+.rs-ci.is-sig .rs-ci__dot {
+  background: var(--accent);
+}
+
+/* 주제별 점수: 초록 진하기로 점수 크기(숫자도 항상 함께 표시). 조건 열 너비를 똑같이 둔다. */
+.rs-heat {
+  table-layout: fixed;
+  min-width: 600px;
+}
+
+.rs-heat thead th:first-child {
+  width: 160px;
+}
+
+.rs-heat td {
+  font-weight: var(--weight-medium);
+}
+
+.rs-heat-0 { background: rgba(var(--accent-rgb), 0.03); }
+.rs-heat-1 { background: rgba(var(--accent-rgb), 0.07); }
+.rs-heat-2 { background: rgba(var(--accent-rgb), 0.12); }
+.rs-heat-3 { background: rgba(var(--accent-rgb), 0.18); }
+.rs-heat-4 { background: rgba(var(--accent-rgb), 0.25); }
+.rs-heat-5 { background: rgba(var(--accent-rgb), 0.33); }
+.rs-heat-6 { background: rgba(var(--accent-rgb), 0.42); }
+
+.rs-heat td:last-child {
+  padding-right: var(--space-3);
+}
+
+/* 실험 기록 */
+.rs-runs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.rs-runs .rs-panel__meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-table--runs td,
+.rs-table--runs th {
   text-align: left;
 }
 
-.rs-table th {
-  color: var(--color-text-secondary);
-  font-weight: 600;
+.rs-table--runs td:nth-child(3) {
+  text-align: right;
 }
 
-.rs-best,
-.rs-sig {
-  font-weight: 800;
-}
-
-.rs-heat td:not(:first-child) {
-  color: var(--color-text-primary);
-}
-
-.rs-heat-0 { background: rgba(var(--heat), 0.04); }
-.rs-heat-1 { background: rgba(var(--heat), 0.12); }
-.rs-heat-2 { background: rgba(var(--heat), 0.22); }
-.rs-heat-3 { background: rgba(var(--heat), 0.34); }
-.rs-heat-4 { background: rgba(var(--heat), 0.48); }
-.rs-heat-5 { background: rgba(var(--heat), 0.62); }
-.rs-heat-6 { background: rgba(var(--heat), 0.78); }
-
-.rs-runs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 1.5rem;
-}
-
-.rs-run-date {
-  color: var(--color-text-tertiary);
-  font-weight: 400;
-  margin-left: 0.5rem;
+/* 메모는 길어서 줄바꿈 허용 */
+.rs-table .rs-note-cell {
+  min-width: 260px;
+  white-space: normal;
+  line-height: var(--leading-snug);
+  color: var(--fg-muted);
 }
 
 .rs-code {
-  margin-top: 1rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 1rem;
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
-  overflow-x: auto;
+  margin: 0;
+}
+
+.rs-footnote {
+  font-size: var(--text-xs);
+  color: var(--fg-subtle);
 }
 
 .rs-tooltip {
   position: fixed;
-  pointer-events: none;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-hover);
-  border-radius: 8px;
-  padding: 0.4rem 0.65rem;
-  font-size: 0.8rem;
   z-index: 100;
+  pointer-events: none;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  box-shadow: var(--shadow-popover);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 960px) {
+  .rs-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rs-charts,
+  .rs-charts--claude {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
-  .rs-grid-2,
-  .rs-runs {
-    grid-template-columns: 1fr;
+  .rs-main {
+    padding-top: var(--space-6);
+    gap: var(--space-8);
+  }
+
+  .rs-head h1 {
+    font-size: var(--text-xl);
+  }
+
+  .rs-head__desc {
+    font-size: var(--text-sm);
+  }
+
+  .rs-section {
+    padding-top: var(--space-6);
+  }
+
+  .rs-section__titles h2 {
+    font-size: var(--text-lg);
+  }
+
+  .rs-tile {
+    padding: var(--space-4);
+  }
+
+  .rs-tile__value {
+    font-size: var(--text-lg);
+  }
+
+  .rs-tile__value strong {
+    font-size: var(--text-xl);
+  }
+
+  .rs-panel {
+    padding: var(--space-4);
+  }
+
+  .rs-table-wrap {
+    margin: 0 calc(var(--space-4) * -1);
+    padding: 0 var(--space-4);
+  }
+
+  .rs-bars,
+  .rs-bars--compact {
+    --bar-label: 112px;
   }
 
   .rs-bar-row {
-    grid-template-columns: 120px 1fr 56px;
+    grid-template-columns: var(--bar-label) minmax(0, 1fr) 52px;
+    gap: var(--space-2);
   }
 
-  .rs-hero h1 {
-    font-size: 1.6rem;
+  .rs-bar-label,
+  .rs-bar-value {
+    font-size: var(--text-xs);
+  }
+
+  .rs-runs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 행 머리(비교·가설 이름)는 줄바꿈해 숫자 열이 더 많이 보이게 한다. */
+  .rs-table tbody th {
+    min-width: 7.5em;
+    max-width: 9.5em;
+    white-space: normal;
+    line-height: var(--leading-snug);
+  }
+
+  .rs-heat thead th:first-child {
+    width: 112px;
+  }
+
+  .rs-heat {
+    min-width: 520px;
+  }
+
+  /* 표가 화면보다 넓을 때 옆으로 밀 수 있다는 안내 */
+  .rs-panel:has(.rs-table-wrap)::after {
+    content: '표를 옆으로 밀면 나머지 열이 보입니다';
+    display: block;
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--fg-subtle);
   }
 }

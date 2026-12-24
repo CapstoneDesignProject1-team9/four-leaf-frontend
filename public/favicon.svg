@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4ade80">
+  <!-- 네잎클로버 마크: src/components/Logo.tsx와 같은 모양 -->
+  <g id="leaf">
+    <rect x="4.5" y="4.5" width="6.5" height="6.5"/>
+    <circle cx="7.75" cy="4.5" r="3.25"/>
+    <circle cx="4.5" cy="7.75" r="3.25"/>
+  </g>
+  <use href="#leaf" transform="rotate(90 12 12)"/>
+  <use href="#leaf" transform="rotate(180 12 12)"/>
+  <use href="#leaf" transform="rotate(270 12 12)"/>
+</svg>

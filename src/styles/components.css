@@ -1,0 +1,363 @@
+/* ================================================
+   Four-Leaf — Shared UI components
+   모든 페이지가 함께 쓰는 클래스. 접두사 ui-로 페이지 클래스와 구분한다.
+
+   상태 규칙
+   - hover:   배경·테두리·글자색만 바꾼다(확대·이동·glow 없음).
+   - active:  눌린 동안 한 단계 진하게.
+   - disabled: :disabled 또는 aria-disabled="true". 반투명, hover 없음.
+   - focus-visible: base.css의 전역 초록 외곽선을 그대로 쓴다.
+     입력창만 테두리 + 옅은 링으로 대신한다.
+   ================================================ */
+
+/* ─── Button ───
+   <button class="ui-btn ui-btn--primary">     기본 동작, 화면당 하나
+   <a class="ui-btn ui-btn--secondary">        보조 동작
+   <button class="ui-btn ui-btn--ghost">       헤더·툴바의 가벼운 동작
+   크기: 기본 36px, --sm 30px, --lg 44px, --icon 정사각형 */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+/* 링크로 쓴 버튼에 전역 a:hover 반투명이 겹치지 않게 한다. */
+.ui-btn:hover {
+  opacity: 1;
+}
+
+.ui-btn:disabled,
+.ui-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ui-btn[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+.ui-btn--primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: var(--weight-semibold);
+}
+
+.ui-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.ui-btn--primary:active:not(:disabled) {
+  background: var(--accent-active);
+}
+
+.ui-btn--secondary {
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+.ui-btn--secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.ui-btn--secondary:active:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.ui-btn--ghost {
+  background: transparent;
+  color: var(--fg-muted);
+}
+
+.ui-btn--ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+.ui-btn--ghost:active:not(:disabled) {
+  background: var(--bg-muted);
+}
+
+.ui-btn--sm {
+  height: 30px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.ui-btn--lg {
+  height: 44px;
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+}
+
+.ui-btn--icon {
+  width: 36px;
+  padding: 0;
+}
+
+.ui-btn--icon.ui-btn--sm {
+  width: 30px;
+}
+
+/* ─── Card ───
+   <div class="ui-card">                     패널
+   <div class="ui-card ui-card--inset">      카드 안의 항목(한 단계 밝은 배경)
+   <a class="ui-card ui-card--interactive">  누를 수 있는 카드 */
+.ui-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.ui-card--inset {
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.ui-card--interactive {
+  display: block;
+  color: inherit;
+  transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.ui-card--interactive:hover {
+  opacity: 1;
+  border-color: var(--border-strong);
+  background: var(--bg-muted);
+}
+
+.ui-card__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--fg);
+  margin-bottom: var(--space-2);
+}
+
+.ui-card__desc {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg-muted);
+}
+
+/* ─── Badge (상태 표시, 누를 수 없음) ───
+   <span class="ui-badge">Llama 3.1 8B</span>
+   <span class="ui-badge ui-badge--accent"><span class="ui-badge__dot"></span>실시간</span>
+   누를 수 있는 칩(둥근 알약형)과 구분되도록 모서리를 작게 둔다. */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ui-badge--accent {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.ui-badge--warning {
+  background: var(--warning-subtle);
+  border-color: rgba(245, 165, 36, 0.3);
+  color: var(--warning);
+}
+
+.ui-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ─── Chip (선택·필터 버튼) ───
+   <button class="ui-chip" aria-pressed="true">최근 30일</button>
+   선택 상태는 aria-pressed="true" 또는 .is-active 중 하나로 표시한다. */
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.ui-chip:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+.ui-chip:active:not(:disabled) {
+  background: var(--bg-muted);
+}
+
+/* hover 규칙보다 우선하도록 :hover까지 같이 적는다. */
+.ui-chip[aria-pressed='true'],
+.ui-chip.is-active,
+.ui-chip[aria-pressed='true']:hover:not(:disabled),
+.ui-chip.is-active:hover:not(:disabled) {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.ui-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ─── Input ───
+   <input class="ui-input">, <textarea class="ui-input"> */
+.ui-input {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  color: var(--fg);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.ui-input::placeholder {
+  color: var(--fg-subtle);
+}
+
+.ui-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--border-hover);
+}
+
+/* 입력창은 마우스로 눌러도 :focus-visible이 켜지므로 외곽선 대신 테두리와 옅은 링을 쓴다. */
+.ui-input:focus,
+.ui-input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+
+.ui-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.ui-input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px var(--danger-subtle);
+}
+
+.ui-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+textarea.ui-input {
+  resize: vertical;
+}
+
+/* ─── Section heading ───
+   <p class="ui-eyebrow">Evaluation</p>
+   <h2 class="ui-heading">제목</h2>          페이지 제목(28px)
+   <h2 class="ui-heading ui-heading--lg">    랜딩 섹션 제목
+   <p class="ui-lead">설명 문장</p> */
+.ui-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.ui-heading {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+}
+
+.ui-heading--lg {
+  font-size: var(--text-3xl);
+}
+
+.ui-lead {
+  max-width: 640px;
+  margin-top: var(--space-3);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--fg-muted);
+}
+
+/* ─── Code block ───
+   <pre class="ui-code"><span class="ui-code__prompt">$ </span>npm run dev
+   <span class="ui-code__muted"># 주석</span></pre> */
+.ui-code {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  white-space: pre;
+  overflow-x: auto;
+  /* 코드 안 한글 주석도 어절 단위가 아니라 원문 그대로 둔다. */
+  word-break: normal;
+  tab-size: 2;
+}
+
+.ui-code__prompt {
+  color: var(--accent);
+  user-select: none;
+}
+
+.ui-code__muted {
+  color: var(--fg-subtle);
+}
+
+.ui-code__accent {
+  color: var(--accent);
+}
